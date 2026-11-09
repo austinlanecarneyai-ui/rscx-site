@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>My Account</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<script src="config.js"></script>
+<script src="accounts.js"></script>
+</head>
+<body class="pg-account">
+<div class="plate"><a href="index.html" aria-label="RS Classic Continuum accounts"></a></div>
+<div class="shell"><div class="frame"><div class="well">
+<p id="top"><a class="home" href="index.html">Accounts</a> | <a href="signup.html">Create account</a> | <a href="signin.html">Sign in</a> | <a href="account.html" aria-current="page">My account</a> | <a href="forgot.html">Forgot password</a> | <a href="inbox.html">Inbox</a> | <a href="tickets.html">Support</a></p>
+<main>
+<h1>My account</h1>
+<p id="status" role="status">Loading...</p>
+
+<div id="signedin" class="acct" hidden>
+  <div class="acct-alerts">
+  <p id="banner" role="alert" hidden></p>
+  <!-- LCH-071: a new confirmation link, for an email not confirmed yet. -->
+  <p id="resend-row" hidden><button id="resend" type="button">Resend confirmation email</button></p>
+  <p id="resend-result" role="status"></p>
+  </div>
+
+  <section class="panel acct-hero">
+  <table class="acct-stats" border="1" cellpadding="4">
+    <tr><th align="left">Character</th><td id="f-name"></td></tr>
+    <tr><th align="left">Combat level</th><td id="f-combat"></td></tr>
+    <tr><th align="left">Total level</th><td id="f-total"></td></tr>
+    <tr><th align="left">Last played</th><td id="f-last"></td></tr>
+    <tr><th align="left">Online now</th><td id="f-online"></td></tr>
+    <tr><th align="left">Email</th><td id="f-email"></td></tr>
+    <tr id="sub-row"><th align="left">Subscription</th><td id="f-sub"></td></tr>
+  </table>
+  </section>
+
+  <!-- PAY-071: shown only when payments are on and answer for this character. -->
+  <div id="pay-manage" class="panel sub acct-pay" hidden>
+    <h2>Your subscription</h2>
+    <p id="pay-failing" role="alert" hidden></p>
+    <p id="pay-renews"></p>
+    <p id="pay-card"></p>
+    <p class="acct-buttons"><button id="pay-change-card" type="button">Change card</button>
+       <button id="pay-cancel" type="button">Cancel renewal</button>
+       <button id="pay-resume" type="button">Turn renewal back on</button></p>
+    <!-- PAY-106. Wording approved by the owner 2026-11-04. -->
+    <p id="pay-refund"><small>Need a refund or think you were charged by mistake? <a href="tickets.html">Lodge a ticket</a>
+       first, as a chargeback through your bank may lead to a permanent ban. <a href="terms.html#refunds">Refund terms</a></small></p>
+    <form id="pay-day">
+      <p class="acct-inline"><label>Charge day<br><select id="pay-day-value"></select></label>
+         <button type="submit">Save charge day</button></p>
+      <p><small>Each payment adds one month to your subscription. A day that has already passed this month is charged now.</small></p>
+    </form>
+    <p id="pay-result" role="status"></p>
+  </div>
+
+  <div class="acct-tiles">
+  <!-- INB-016: shown only when the server has the inbox (the API answers 404 without it). -->
+  <div id="inbox" class="panel acct-tile" hidden>
+    <h2>Inbox</h2>
+    <p><a href="inbox.html" id="inbox-link">Inbox</a> <span id="inbox-count"></span></p>
+  </div>
+
+  <!-- TKT-021: shown only when the server has support tickets (the API answers 404 without them). -->
+  <div id="support" class="panel acct-tile" hidden>
+    <h2>Support</h2>
+    <p id="support-count"></p>
+    <p><a href="tickets.html" id="support-link">Your tickets, or lodge a ticket</a></p>
+  </div>
+  </div>
+
+  <section class="panel acct-form">
+  <h2>Change password</h2>
+  <form id="password">
+    <p><label>Current password<br><input id="current" type="password" autocomplete="current-password" maxlength="20" required></label></p>
+    <p><label>New password<br><input id="new1" type="password" autocomplete="new-password" maxlength="20" required></label></p>
+    <p><label>New password again<br><input id="new2" type="password" autocomplete="new-password" maxlength="20" required></label></p>
+    <p><button type="submit">Change password</button></p>
+  </form>
+  <p id="password-result" role="status"></p>
+  </section>
+
+  <section class="panel acct-form">
+  <h2 id="email-heading">Change email</h2>
+  <form id="email">
+    <p><label>Email<br><input id="email-new" type="email" autocomplete="email" maxlength="254" required></label></p>
+    <p><label>Current password<br><input id="email-current" type="password" autocomplete="current-password" maxlength="20" required></label></p>
+    <p><button type="submit">Save and send confirmation link</button></p>
+  </form>
+  <p id="email-result" role="status"></p>
+  </section>
+
+  <section class="panel acct-out">
+  <h2>Sign out</h2>
+  <p class="acct-buttons"><button id="signout" type="button">Sign out</button>
+     <button id="signout-all" type="button">Sign out everywhere</button></p>
+  <p><small>"Sign out everywhere" signs out every browser and launcher signed in to this character.</small></p>
+  </section>
+</div>
+
+<p id="signedout" hidden><a href="signin.html">Sign in</a> or <a href="signup.html">create an account</a>.</p>
+<pre id="errors" hidden></pre>
+</main>
+</div></div></div>
+<script>
+function showSignedOut(words) {
+  Accounts.forget();
+  Accounts.say('status', words);
+  document.getElementById('signedin').hidden = true;
+  document.getElementById('signedout').hidden = false;
+}
+
+function load() {
+  if (!Accounts.token()) {
+    showSignedOut('You are not signed in.');
+    return Promise.resolve();
+  }
+  return Accounts.call('GET', '/api/account', undefined, true).then(function (r) {
+    if (r.status === 401) { showSignedOut('You are signed out. Sign in again.'); return; }
+    if (r.status !== 200) { Accounts.say('status', r.body.error || ('Could not load the account (' + r.status + ').')); return; }
+    var a = r.body;
+    Accounts.say('status', 'Signed in as ' + a.name + '.');
+    Accounts.say('f-name', a.name);
+    Accounts.say('f-combat', a.combat);
+    Accounts.say('f-total', a.totalLevel);
+    Accounts.say('f-last', Accounts.date(a.lastLogin));
+    Accounts.say('f-online', a.online ? 'yes' : 'no');
+    Accounts.say('f-email', a.email ? a.email + (a.emailVerified ? ' (confirmed)' : ' (not confirmed yet)') : 'none');
+
+    // LCH-020: free accounts see Subscribe; subscribers see their date. Until payments exist
+    // (config.js ACCOUNTS_SUBSCRIBE), a free account sees no subscription row at all.
+    var sub = document.getElementById('f-sub');
+    sub.textContent = '';
+    document.getElementById('sub-row').hidden = !a.subscriber && !window.ACCOUNTS_SUBSCRIBE;
+    if (a.subscriber) {
+      sub.textContent = 'Subscriber until ' + Accounts.date(a.subscribedUntil);
+    } else {
+      sub.appendChild(document.createTextNode('Free. '));
+      var link = document.createElement('a');
+      link.href = 'subscribe.html';
+      link.id = 'subscribe-link';
+      link.textContent = 'Subscribe';
+      sub.appendChild(link);
+    }
+
+    // LCH-019: a character with no email, or one never confirmed, is told why it matters.
+    // LCH-068: a website sign-up cannot play until it is confirmed (a.canPlay false), and is told so.
+    var banner = document.getElementById('banner');
+    document.getElementById('resend-row').hidden = !(a.email && !a.emailVerified && Accounts.mail());
+    if (!a.email) {
+      banner.textContent = 'Add an email so you can reset your password.';
+      banner.hidden = false;
+      Accounts.say('email-heading', 'Add an email');
+    } else if (!a.emailVerified && !Accounts.mail()) {
+      banner.hidden = true;
+      Accounts.say('email-heading', 'Change email');
+    } else if (!a.emailVerified && a.canPlay === false) {
+      banner.textContent = 'Your email is not confirmed yet. Confirm it before you play: open the link we sent, or resend it.';
+      banner.hidden = false;
+      Accounts.say('email-heading', 'Change email');
+    } else if (!a.emailVerified) {
+      banner.textContent = 'Your email is not confirmed yet. Open the link we sent, or resend it.';
+      banner.hidden = false;
+      Accounts.say('email-heading', 'Change email');
+    } else {
+      banner.hidden = true;
+      Accounts.say('email-heading', 'Change email');
+    }
+    document.getElementById('signedin').hidden = false;
+    document.getElementById('signedout').hidden = true;
+    return loadPay().then(loadInbox).then(loadSupport);
+  });
+}
+
+// INB-016: the unread count. A server without the inbox answers 404 and the section stays hidden.
+function loadInbox() {
+  return Accounts.call('GET', '/api/inbox', undefined, true).then(function (r) {
+    var box = document.getElementById('inbox');
+    box.hidden = r.status !== 200;
+    if (r.status !== 200) { return; }
+    var n = r.body.unread;
+    Accounts.say('inbox-count', n ? '(' + n + ' unread)' : '(nothing unread)');
+  });
+}
+
+// TKT-021: how many of the character's tickets wait for them. A server without tickets answers 404.
+function loadSupport() {
+  return Accounts.call('GET', '/api/support/tickets', undefined, true).then(function (r) {
+    var box = document.getElementById('support');
+    box.hidden = r.status !== 200;
+    if (r.status !== 200) { return; }
+    var waiting = r.body.tickets.filter(function (t) { return t.yourTurn; }).length;
+    var open = r.body.tickets.filter(function (t) { return t.status !== 'resolved'; }).length;
+    Accounts.say('support-count', waiting ? waiting + ' of your tickets ' + (waiting === 1 ? 'has' : 'have') + ' a reply waiting for you.'
+      : open ? 'You have ' + open + ' open ticket' + (open === 1 ? '' : 's') + '.' : 'Need help? Lodge a ticket.');
+  });
+}
+
+// PAY-071: renewal, card, charge day. A server without payments answers 404 and the block stays hidden.
+var payDay = document.getElementById('pay-day-value');
+for (var d = 1; d <= 31; d++) {
+  var o = document.createElement('option');
+  o.value = d; o.textContent = d;
+  payDay.appendChild(o);
+}
+
+function showPay(s) {
+  var box = document.getElementById('pay-manage');
+  box.hidden = !(s.subscriber || s.hasCard);
+  var failing = document.getElementById('pay-failing');
+  failing.hidden = !s.failing;
+  failing.textContent = !s.failing ? ''
+    : s.lastError === 'authentication_required'
+      ? 'Your last payment did not go through: ' + s.lastErrorText + '. Pay for your next month on the Subscribe page before '
+        + Accounts.date(s.subscribedUntil) + ' to stay a subscriber.'
+      : 'Your last payment did not go through: ' + (s.lastErrorText || 'your bank declined it') + '. Change your card before '
+        + Accounts.date(s.subscribedUntil) + ' to stay a subscriber.';
+  Accounts.say('pay-renews', s.autoRenew
+    ? 'Renews automatically. Next payment: ' + Accounts.date(s.nextChargeAt) + ', US$12.'
+    : (s.subscriber ? 'Does not renew. Ends ' + Accounts.date(s.subscribedUntil) + '.' : 'Ended.'));
+  Accounts.say('pay-card', s.card ? 'Card: ' + s.card : '');
+  document.getElementById('pay-cancel').hidden = !s.autoRenew;
+  document.getElementById('pay-resume').hidden = s.autoRenew || !s.subscriber || !s.hasCard;
+  document.getElementById('pay-change-card').hidden = !s.hasCard;
+  document.getElementById('pay-day').hidden = !s.autoRenew;
+  if (s.chargeDay) { payDay.value = s.chargeDay; }
+}
+
+function loadPay() {
+  return Accounts.call('GET', '/api/pay/status', undefined, true).then(function (r) {
+    if (r.status === 200) { showPay(r.body); }
+  });
+}
+
+function paySettings(body, words) {
+  return Accounts.call('POST', '/api/pay/settings', body, true).then(function (r) {
+    if (r.status === 200) { showPay(r.body); }
+    Accounts.say('pay-result', r.status === 200 ? words : (r.body.error || ('Failed (' + r.status + ').')));
+  });
+}
+
+document.getElementById('pay-cancel').addEventListener('click', function () {
+  paySettings({ autoRenew: false }, 'Renewal cancelled. You stay a subscriber until the end of your paid month.');
+});
+document.getElementById('pay-resume').addEventListener('click', function () {
+  paySettings({ autoRenew: true }, 'Renewal is back on.');
+});
+Accounts.onSubmit('pay-day', function () {
+  return paySettings({ chargeDay: parseInt(payDay.value, 10) }, 'Charge day saved.');
+});
+document.getElementById('pay-change-card').addEventListener('click', function () {
+  Accounts.call('POST', '/api/pay/card', {}, true).then(function (r) {
+    if (r.status === 200 && r.body.url && r.body.url.indexOf('https://') === 0) {
+      window.location.href = r.body.url;
+      return;
+    }
+    Accounts.say('pay-result', r.body.error || ('Could not open the card page (' + r.status + ').'));
+  });
+});
+
+Accounts.onSubmit('password', function () {
+  if (Accounts.value('new1') !== Accounts.value('new2')) {
+    Accounts.say('password-result', 'The two new passwords are different.');
+    return;
+  }
+  return Accounts.call('POST', '/api/password',
+    { current: Accounts.value('current'), password: Accounts.value('new1') }, true).then(function (r) {
+    Accounts.say('password-result', r.status === 200
+      ? 'Password changed. Other devices have been signed out; this one stays signed in.'
+      : (r.body.error || ('Failed (' + r.status + ').')));
+    if (r.status === 200) { document.getElementById('password').reset(); }
+  });
+});
+
+// LCH-071: once a minute, 5 a day; the new link replaces the last one.
+document.getElementById('resend').addEventListener('click', function () {
+  var button = document.getElementById('resend');
+  button.disabled = true;
+  Accounts.say('resend-result', 'Sending...');
+  Accounts.call('POST', '/api/resend-verify', {}, true).then(function (r) {
+    button.disabled = false;
+    Accounts.say('resend-result', r.status === 200
+      ? (r.body.emailSent ? 'Sent. Check your inbox.' : 'It could not be sent. Try again later.')
+      : (r.body.error || ('Failed (' + r.status + ').')));
+  });
+});
+
+Accounts.onSubmit('email', function () {
+  return Accounts.call('POST', '/api/email',
+    { email: Accounts.value('email-new'), current: Accounts.value('email-current') }, true).then(function (r) {
+    Accounts.say('email-result', r.status === 200
+      ? (r.body.emailSent ? 'Saved. We sent a confirmation link to the new address.'
+           + (r.body.canPlay === false ? ' Confirm it before you play again.' : '')
+         : !Accounts.mail() ? 'Saved. Email confirmation opens soon.'
+                            : 'Saved, but the confirmation email could not be sent. Try again later.')
+      : (r.body.error || ('Failed (' + r.status + ').')));
+    if (r.status === 200) { document.getElementById('email').reset(); return load(); }
+  });
+});
+
+document.getElementById('signout').addEventListener('click', function () {
+  // The token is read when the call starts; forget it at once so this browser
+  // is signed out even if the server cannot be reached.
+  var done = Accounts.call('POST', '/api/signout', {}, true);
+  Accounts.forget();
+  done.then(function () {
+    showSignedOut('You are signed out.');
+  });
+});
+
+document.getElementById('signout-all').addEventListener('click', function () {
+  var done = Accounts.call('POST', '/api/signout-all', {}, true);
+  Accounts.forget();
+  done.then(function (r) {
+    showSignedOut(r.status === 200 ? 'You are signed out everywhere.' : (r.body.error || 'Signed out here.'));
+  });
+});
+
+load();
+</script>
+</body>
+</html>

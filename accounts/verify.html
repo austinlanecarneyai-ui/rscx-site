@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Confirm Email</title>
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="icon.png" type="image/png">
+<link rel="stylesheet" href="theme.css">
+<script src="config.js"></script>
+<script src="accounts.js"></script>
+</head>
+<body class="pg-auth pg-verify">
+<div class="plate"><a href="index.html" aria-label="RS Classic Continuum accounts"></a></div>
+<div class="shell"><div class="frame"><div class="well">
+<p id="top"><a class="home" href="index.html">Accounts</a> | <a href="signup.html">Create account</a> | <a href="signin.html">Sign in</a> | <a href="account.html">My account</a> | <a href="forgot.html">Forgot password</a> | <a href="inbox.html">Inbox</a> | <a href="tickets.html">Support</a></p>
+<main>
+<h1>Confirm email</h1>
+<div class="panel auth-card auth-landing">
+<p id="result" role="status">Confirming...</p>
+<p class="auth-next"><a href="account.html">Go to my account</a></p>
+</div>
+<pre id="errors" hidden></pre>
+</main>
+</div></div></div>
+<script>
+(function () {
+  var token = Accounts.linkToken();
+  if (!token) {
+    Accounts.say('result', 'This page needs the link from your email. Open the link again, or send a new one from your account.');
+    return;
+  }
+  Accounts.call('POST', '/api/verify', { token: token }).then(function (r) {
+    Accounts.say('result', r.status === 200
+      ? 'Your email is confirmed. You can play, and use it to reset a forgotten password.'
+      : (r.body.error || ('Confirming failed (' + r.status + ').')) + ' You can send a new link from your account.');
+  });
+})();
+</script>
+</body>
+</html>

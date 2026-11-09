@@ -1,0 +1,207 @@
+/* RSC Continuum stone theme on Bootstrap 5.3: brick wall, riveted steel frame,
+   black well. bricks.png and plate.png are cut from the AI concept. */
+:root{
+  --gold:#edc362; --gold-hi:#ffd77a; --ember:#ff8a1e; --steel-hi:#c6cad4; --steel:#808aa0; --steel-lo:#333b4f;
+  --well:#020305; --ink:#c1c6d1; --ink-2:#7e889e; --blue:#99abc1;
+  --serif:"Cinzel","Trajan Pro",Georgia,serif;
+  /* onyx steel: frame gradient, rivets and divider */
+  --f1:#4a5770; --f2:#36405a; --f3:#404c62; --f4:#283145;
+  --r1:#99abc1; --r2:#5c6b85; --r3:#2a3344; --r4:#0c1326; --rule:#212734;
+  --bs-body-bg:#000; --bs-body-color:var(--ink); --bs-link-color-rgb:232,177,60; --bs-link-hover-color-rgb:255,215,122;
+}
+body{
+  background:#070b15 url("bricks-continuum.png") repeat;
+  font-family:Verdana,Tahoma,"Segoe UI",sans-serif; font-size:.92rem; min-height:100vh;
+}
+body::before{ /* a darker wall at the edges, so the frame reads first */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);
+}
+.cinzel{font-family:var(--serif);letter-spacing:.08em}
+.gold{color:var(--gold)}
+
+/* -------- the riveted plate, hanging over the frame */
+.plate-wrap{position:relative;z-index:2;margin:18px auto -14px;max-width:440px;padding:0 16px}
+.plate-wrap img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.8))}
+.plate-wrap a{display:block;position:relative;overflow:hidden;border-radius:4px}
+.plate-wrap a::after{ /* a slow gold glint across the plate */
+  content:"";position:absolute;inset:0;transform:translateX(-120%);
+  background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.35) 50%,transparent 65%);
+  animation:glint 7s ease-in-out 1.5s infinite;
+}
+@keyframes glint{0%{transform:translateX(-120%)}18%,100%{transform:translateX(120%)}}
+
+/* -------- the steel frame */
+.frame{
+  position:relative; padding:14px; border-radius:6px; margin-bottom:28px;
+  background:linear-gradient(160deg,var(--f1) 0%,var(--f2) 30%,var(--f3) 55%,var(--f4) 100%);
+  box-shadow:0 0 0 2px #000, inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.6), 0 14px 34px rgba(0,0,0,.85);
+}
+.rivet{position:absolute;z-index:3;width:26px;height:26px;border-radius:50%;
+  background:radial-gradient(circle at 35% 32%,var(--r1) 0,var(--r2) 28%,var(--r3) 62%,var(--r4) 100%);
+  box-shadow:0 0 0 2px rgba(0,0,0,.65),1px 2px 3px rgba(0,0,0,.6)}
+.rivet.tl{top:16px;left:16px}.rivet.tr{top:16px;right:16px}.rivet.bl{bottom:16px;left:16px}.rivet.br{bottom:16px;right:16px}
+.well{
+  position:relative; background:var(--well); border-radius:38px; padding:28px 34px 22px;
+  box-shadow:0 0 0 3px #0e1629, 0 0 0 5px #000, inset 0 0 40px rgba(0,0,0,.95);
+  overflow:hidden;
+}
+.well-head{text-align:center;padding:2px 0 16px}
+.well-head h1{font:900 clamp(1.4rem,3.2vw,2.3rem)/1.1 var(--serif);letter-spacing:.06em;margin:0;
+  background:linear-gradient(#fff1c2,#f0b947 46%,#9c5c12 54%,#f5c862);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(2px 2px 0 #000)}
+.well-head p{margin:.5rem 0 0;font:700 .72rem/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#99abc1}
+.rule{height:8px;margin:0 -34px;border-top:2px solid var(--rule);border-bottom:2px solid #070c16;
+  background:linear-gradient(#252b39,#0a101d);box-shadow:0 1px 0 #000}
+
+/* -------- side nav: one list, a column on desktop, wrapped pills on phones */
+.side{padding-top:1.4rem}
+@media (min-width:992px){ .side{border-right:6px double #2b3344;min-height:100%;padding-right:1rem} }
+.stone-nav{gap:.35rem}
+.stone-nav .nav-link{
+  font:700 .95rem/1 var(--serif); letter-spacing:.14em; text-transform:uppercase; color:#e6e8ec;
+  padding:.55rem .8rem; border-radius:3px; border:1px solid transparent; position:relative;
+  transition:color .15s, text-shadow .15s, background-color .15s, border-color .15s;
+}
+.stone-nav .nav-link::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.6rem;vertical-align:.12em;
+  transform:rotate(45deg);background:#495673;transition:background .15s, box-shadow .15s}
+.stone-nav .nav-link:hover,.stone-nav .nav-link:focus-visible{color:var(--gold-hi);background:#080d18;border-color:#242a38}
+.stone-nav .nav-link:hover::before{background:var(--gold);box-shadow:0 0 6px var(--ember)}
+.stone-nav .nav-link.active{color:#ffc04a;text-shadow:0 0 8px var(--ember);background:#120c05;border-color:#4a3415}
+.stone-nav .nav-link.active::before{background:var(--ember);box-shadow:0 0 8px var(--ember)}
+.stone-nav .sep{height:4px;margin:.6rem 0;border-top:2px solid #31394c;border-bottom:1px solid #000}
+@media (max-width:991.98px){
+  .stone-nav{flex-direction:row!important;flex-wrap:wrap;justify-content:center}
+  .stone-nav .nav-link{font-size:.8rem;padding:.5rem .6rem;border-color:#202531;background:#060a12}
+  .stone-nav .sep{display:none}
+  .side{padding-top:1rem;padding-bottom:.6rem;border-bottom:6px double #2b3344;margin-bottom:.4rem}
+}
+
+/* -------- content */
+.content{padding-top:1.4rem}
+.lead-in{color:#d0d4dc;max-width:46rem}
+.lead-in b{color:var(--blue)}
+.sec-title{display:flex;align-items:center;gap:.8rem;margin:2rem 0 1rem;
+  font:700 1rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#d3d6dd}
+.sec-title::before,.sec-title::after{content:"";flex:1;height:6px;border-top:2px solid #4c5876;border-bottom:2px solid #111;background:#1f2430}
+.sec-title small{font-size:.62rem;letter-spacing:.2em;color:var(--blue)}
+
+/* stat tiles */
+.tile{height:100%;background:linear-gradient(#0a1120,#050810);border:1px solid #232937;border-radius:6px;padding:1rem 1.1rem;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s,border-color .18s,box-shadow .18s}
+.tile:hover{transform:translateY(-3px);border-color:#5a4318;box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
+.tile .big{font:900 2.6rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000,0 0 14px rgba(255,138,30,.25)}
+.tile .unit{font:700 .7rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.tile p{margin:.55rem 0 0;color:var(--ink-2);font-size:.82rem}
+.tick-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:.4rem;vertical-align:.5rem;
+  background:#3a2a10;box-shadow:0 0 0 1px #000}
+.tick-dot.on{background:var(--gold-hi);box-shadow:0 0 0 1px #000,0 0 10px var(--ember)}
+
+/* the rates table */
+.rates{--bs-table-bg:#060a12;--bs-table-border-color:#252b39;--bs-table-color:#e6e8ec;margin:0}
+.rates thead th{font:700 .72rem/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
+  background:linear-gradient(#0c1838,#060c20)!important;border-bottom:2px solid #2c3f78}
+.rates tbody th{color:#cdb57a;font-weight:700}
+.rates td{font-weight:700;text-align:center}
+.rates .peak{color:#ffc04a;text-shadow:0 0 8px var(--ember)}
+.table-frame{border:2px solid #3d475f;border-radius:4px;box-shadow:0 0 0 1px #000;overflow:hidden}
+.notes h3{font-size:.85rem;font-weight:700;color:var(--blue);margin:0 0 .15rem}
+.notes p{margin:0 0 .75rem;font-size:.86rem}
+
+/* accordion as stone slabs */
+.accordion{--bs-accordion-bg:#060a12;--bs-accordion-border-color:#232937;--bs-accordion-btn-color:#dfe1e7;
+  --bs-accordion-active-bg:#140f07;--bs-accordion-active-color:var(--gold-hi);--bs-accordion-btn-focus-box-shadow:0 0 0 2px rgba(232,177,60,.35)}
+.accordion-button{font:700 .85rem/1.2 var(--serif);letter-spacing:.12em;text-transform:uppercase}
+
+/* library cards */
+.lib{display:block;height:100%;text-decoration:none;color:var(--ink);background:#060a12;border:1px solid #232937;border-radius:6px;
+  padding:.9rem 1rem;transition:transform .18s,border-color .18s,background-color .18s}
+.lib:hover{transform:translateY(-3px);border-color:#6b5020;background:#110d07;color:var(--ink)}
+.lib h3{font:700 1rem/1 var(--serif);letter-spacing:.1em;color:var(--gold);margin:0 0 .4rem;display:flex;justify-content:space-between;align-items:baseline}
+.lib h3 .badge{font-family:Verdana,sans-serif;letter-spacing:0;background:#191d26;color:var(--ink-2);border:1px solid #2b3242}
+.lib p{margin:0;font-size:.82rem;color:var(--ink-2)}
+
+.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid #181c26;text-align:center;font-size:.75rem;color:var(--ink-2)}
+
+/* phones: thinner frame, no oversized rounding */
+@media (max-width:575.98px){
+  .frame{padding:8px}
+  .rivet{width:16px;height:16px}.rivet.tl,.rivet.tr{top:8px}.rivet.bl,.rivet.br{bottom:8px}.rivet.tl,.rivet.bl{left:8px}.rivet.tr,.rivet.br{right:8px}
+  .well{border-radius:22px;padding:20px 14px 16px}
+  .rule{margin:0 -14px}
+  .sec-title{letter-spacing:.18em;font-size:.85rem}
+  .sec-title small{display:none}
+  .rates th,.rates td{padding:.45rem .3rem;font-size:.78rem}
+  .rates thead th{font-size:.58rem;letter-spacing:.04em}
+}
+@media (prefers-reduced-motion:reduce){
+  .plate-wrap a::after{animation:none;display:none}
+  .tile,.lib{transition:none}.tile:hover,.lib:hover{transform:none}
+}
+
+/* ================= feature pages (wiki order, stone skin) ================= */
+.crumbs{font:700 .66rem/1 var(--serif);letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);margin:0 0 .9rem}
+.crumbs a{color:var(--ink-2);text-decoration:none}.crumbs a:hover{color:var(--gold-hi)}
+.crumbs span{color:var(--blue)}
+.page-title{font:900 clamp(1.3rem,2.6vw,1.9rem)/1.15 var(--serif);letter-spacing:.06em;margin:0 0 .6rem;color:var(--gold);text-shadow:2px 2px 0 #000}
+.prose p{max-width:46rem}
+.prose b,.prose strong{color:#e6e2d6}
+.prose h3{font:700 .95rem/1.2 var(--serif);letter-spacing:.1em;color:var(--blue);margin:1.3rem 0 .5rem}
+.prose ul{padding-left:1.1rem;max-width:46rem}.prose li{margin:.2rem 0}
+.prose li::marker{color:var(--gold)}
+.side .nav-label{font:700 .62rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--blue);padding:.2rem .8rem .3rem}
+.stone-nav.sub .nav-link{font-size:.74rem;letter-spacing:.08em;padding:.42rem .8rem;text-transform:none;font-family:Verdana,sans-serif;font-weight:700}
+@media (max-width:991.98px){ .side .nav-label{width:100%;text-align:center} .stone-nav.sub .nav-link{font-size:.72rem} }
+
+/* infobox: the wiki's right-hand fact panel, in blue stone and steel */
+.infobox{background:#060a12;border:2px solid #3d475f;border-radius:4px;box-shadow:0 0 0 1px #000;overflow:hidden;font-size:.82rem}
+.infobox .ib-head{font:700 .8rem/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);text-align:center;
+  padding:.6rem .5rem;background:linear-gradient(#0c1838,#060c20);border-bottom:2px solid #2c3f78}
+.infobox .ib-img{display:flex;justify-content:center;align-items:center;padding:.7rem;background:#030408;border-bottom:1px solid #252b39}
+.infobox .ib-img img{max-width:100%;height:auto;image-rendering:pixelated}
+.infobox table{width:100%;margin:0}
+.infobox th,.infobox td{padding:.38rem .6rem;border-top:1px solid #1a1f29;vertical-align:top}
+.infobox th{width:42%;color:#cdb57a;font-weight:700}
+.infobox td{color:#e6e8ec}
+@media (min-width:768px){ .infobox{position:sticky;top:1rem} }
+
+/* on this page */
+.toc{background:#060a12;border:1px solid #232937;border-radius:6px;padding:.7rem .9rem;font-size:.8rem;margin:1rem 0}
+.toc b{font:700 .66rem/1 var(--serif);letter-spacing:.24em;text-transform:uppercase;color:var(--blue);display:block;margin-bottom:.45rem}
+.toc ol{margin:0;padding-left:1.1rem;columns:2;column-gap:1.5rem}
+.toc a{color:var(--ink);text-decoration:none}.toc a:hover{color:var(--gold-hi)}
+
+/* in-game captures: shown pixel-crisp in a thin steel bezel */
+.shot{margin:0 0 1rem;background:#030408;border:2px solid #30394c;border-radius:4px;box-shadow:0 0 0 1px #000,0 8px 18px rgba(0,0,0,.6);overflow:hidden}
+.shot img{display:block;width:100%;height:auto;image-rendering:pixelated}
+.shot figcaption{padding:.45rem .65rem;font-size:.76rem;color:var(--ink-2);border-top:1px solid #1a1f29;background:#060a12}
+.shot figcaption b{color:var(--gold)}
+.shot .tag{float:right;font:700 .58rem/1.6 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:#99abc1;margin-left:.5rem}
+.icons{display:flex;flex-wrap:wrap;gap:.6rem;margin:.4rem 0 1rem}
+.icons figure{margin:0;width:88px;text-align:center;font-size:.7rem;color:var(--ink-2)}
+.icons img{display:block;margin:0 auto .3rem;width:72px;height:auto;image-rendering:pixelated;background:#030408;border:1px solid #232937;border-radius:4px;padding:4px}
+
+/* plain data tables (left aligned) and the update history */
+.data{--bs-table-bg:#060a12;--bs-table-border-color:#252b39;--bs-table-color:#dee0e6;margin:0;font-size:.84rem}
+.data thead th{font:700 .68rem/1.2 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);
+  background:linear-gradient(#0c1838,#060c20)!important;border-bottom:2px solid #2c3f78;white-space:nowrap}
+.data tbody th{color:#cdb57a}
+.data td.num,.data th.num{text-align:right;font-variant-numeric:tabular-nums}
+.data tr.hl td{color:#ffc04a}
+
+/* feature hub cards */
+.feat{display:flex;flex-direction:column;height:100%;text-decoration:none;color:var(--ink);background:#060a12;border:1px solid #232937;border-radius:6px;
+  overflow:hidden;transition:transform .18s,border-color .18s,background-color .18s}
+.feat:hover{transform:translateY(-3px);border-color:#6b5020;background:#110d07;color:var(--ink)}
+.feat .thumb{aspect-ratio:512/300;background:#030408 center/cover no-repeat;image-rendering:pixelated;border-bottom:1px solid #232937}
+.feat .body{padding:.8rem .95rem}
+.feat h3{font:700 .98rem/1.15 var(--serif);letter-spacing:.08em;color:var(--gold);margin:0 0 .35rem}
+.feat p{margin:0 0 .45rem;font-size:.8rem;color:var(--ink-2)}
+.feat .chips{display:flex;flex-wrap:wrap;gap:.3rem}
+.feat .chips span{font-size:.66rem;padding:.12rem .4rem;border-radius:3px;background:#0c1324;border:1px solid #262d3c;color:#b4bac7}
+@media (prefers-reduced-motion:reduce){ .feat{transition:none}.feat:hover{transform:none} }
+.side-sep{height:4px;margin:.8rem 0;border-top:2px solid #31394c;border-bottom:1px solid #000}
+.data .date{width:8.5rem;white-space:nowrap}
+
+/* Launch (owner 2026-11-09): screenshots still to be taken stay hidden until they exist. Delete this rule to see them. */
+.pic,.shot.ph{display:none!important}

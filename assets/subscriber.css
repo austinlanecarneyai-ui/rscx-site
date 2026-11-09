@@ -1,0 +1,86 @@
+/* Subscriber look (mock-up, 2026-11-07). Orange = subscriber, matching the orange chat name.
+   Loaded after overgrown.css on pages that show subscriber content. */
+:root{ --sub:#ff8a1e; --sub-hi:#ffb35c; --sub-lo:#4a2a0c; --sub-bg:#140b04; }
+
+/* nav: the Subscribe item is always orange */
+.stone-nav .nav-link.nav-sub{color:var(--sub-hi);border-color:#3a220b;background:#0f0904}
+.stone-nav .nav-link.nav-sub::before{background:var(--sub);box-shadow:0 0 6px var(--sub)}
+.stone-nav .nav-link.nav-sub:hover,.stone-nav .nav-link.nav-sub:focus-visible{color:#ffd29a;border-color:#6b3a10;background:#1a0e05}
+.stone-nav .nav-link.nav-sub.active{color:#ffc58a;text-shadow:0 0 8px var(--sub);border-color:#7a4413;background:#1c0f05}
+
+/* home page band */
+.sub-band{position:relative;margin:1.6rem 0 .4rem;padding:1.2rem 1.3rem 1.1rem;border-radius:6px;
+  background:linear-gradient(160deg,#1a0e05 0%,#0b0703 60%,#060403 100%);
+  border:1px solid #6b3a10;box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,179,92,.18),0 0 22px rgba(255,138,30,.12)}
+.sub-band .sb-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.4rem 1rem;margin-bottom:.9rem}
+.sub-band h2{font:900 1.15rem/1.1 var(--serif);letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--sub-hi);text-shadow:2px 2px 0 #000,0 0 12px rgba(255,138,30,.35)}
+.sub-band .price{font:900 1.5rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000}
+.sub-band .price small{font:700 .66rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-left:.35rem}
+.sub-band ul{list-style:none;margin:0 0 1rem;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:.5rem .9rem}
+.sub-band li{display:flex;align-items:baseline;gap:.55rem;color:#e6e2d6;font-size:.86rem}
+.sub-band li::before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg) translateY(-1px);background:var(--sub);box-shadow:0 0 6px var(--sub)}
+.sub-band li b{color:var(--sub-hi)}
+.sub-band .sb-foot{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem}
+.sub-band .sb-foot p{margin:0;font-size:.8rem;color:var(--ink-2)}
+
+.btn-sub{display:inline-block;font:700 .72rem/1 var(--serif);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;
+  color:#1a0c02;background:linear-gradient(#ffc27a,#ff8a1e 55%,#c25e0c);border:1px solid #000;border-radius:3px;
+  padding:.7rem 1.1rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 #000}
+.btn-sub:hover,.btn-sub:focus-visible{color:#000;background:linear-gradient(#ffd6a0,#ffa040 55%,#d66a10)}
+.btn-sub:disabled{opacity:.6;cursor:not-allowed}
+
+/* subscribe page */
+.sub-hero{border:1px solid #6b3a10;border-radius:6px;padding:1.1rem 1.2rem;margin:.4rem 0 1.2rem;
+  background:linear-gradient(160deg,#1a0e05,#070403);box-shadow:0 0 0 1px #000,0 0 22px rgba(255,138,30,.1)}
+.sub-hero .free-line{margin:0 0 .9rem;color:#d0d4dc;font-size:.95rem}
+.sub-hero .free-line b{color:var(--blue)}
+.sub-hero .buy{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.2rem}
+.sub-hero .price{font:900 2rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000}
+.sub-hero .price small{font:700 .7rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2);margin-left:.4rem}
+.sub-hero .note{font-size:.78rem;color:var(--ink-2);margin:0}
+
+.perk{height:100%;background:linear-gradient(#120a04,#060403);border:1px solid #3a220b;border-radius:6px;padding:.9rem 1rem;
+  box-shadow:inset 0 1px 0 rgba(255,179,92,.08);transition:transform .18s,border-color .18s}
+.perk:hover{transform:translateY(-3px);border-color:#7a4413}
+.perk .big{font:900 1.9rem/1 var(--serif);color:var(--sub-hi);text-shadow:2px 2px 0 #000,0 0 12px rgba(255,138,30,.3)}
+.perk .unit{font:700 .68rem/1.2 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:#e6e2d6;margin-top:.35rem}
+.perk p{margin:.5rem 0 0;color:var(--ink-2);font-size:.8rem}
+.perk .ic{image-rendering:pixelated;width:72px;height:48px;display:block;margin:-4px 0 0 -6px;filter:drop-shadow(2px 2px 0 #000)}
+.perk .big{height:44px;display:flex;align-items:center}
+
+/* home band: item icon in place of the diamond */
+.sub-band li.has-ic{align-items:center}
+.sub-band li.has-ic::before{display:none}
+.sub-band li .ic{flex:none;width:48px;height:32px;image-rendering:pixelated;filter:drop-shadow(1px 1px 0 #000)}
+.sub-band li .ic-num{flex:none;width:48px;text-align:center;font:900 1rem/1 var(--serif);color:var(--sub-hi);text-shadow:1px 1px 0 #000}
+
+/* the week strip */
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:.35rem}
+.week .day{text-align:center;background:#060a12;border:1px solid #232937;border-radius:4px;padding:.55rem .2rem}
+.week .d{font:700 .66rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.week .r{font:900 1.25rem/1 var(--serif);color:#e6e8ec;margin-top:.4rem}
+.week .w{font-size:.68rem;color:var(--ink-2);margin-top:.3rem}
+.week .day.on{background:linear-gradient(#2a1607,#120903);border-color:#8a4c14;box-shadow:0 0 12px rgba(255,138,30,.25)}
+.week .day.on .d{color:var(--sub-hi)}
+.week .day.on .r{color:#ffc04a;text-shadow:0 0 8px var(--sub)}
+.week .day.on .w{color:#f0c890}
+.week-key{font-size:.78rem;color:var(--ink-2);margin:.5rem 0 0}
+
+/* what it pays for */
+.pays{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+@media (max-width:575.98px){ .pays{grid-template-columns:1fr} }
+.pays div{background:#060a12;border:1px solid #232937;border-left:3px solid var(--sub);border-radius:4px;padding:.7rem .85rem}
+.pays h3{font:700 .8rem/1.2 var(--serif);letter-spacing:.12em;text-transform:uppercase;color:#e6e2d6;margin:0 0 .3rem}
+.pays p{margin:0;font-size:.8rem;color:var(--ink-2)}
+.thanks{margin:.9rem 0 0;color:#d0d4dc;font-size:.88rem}
+
+.cmp td.sub{color:var(--sub-hi)!important}
+
+@media (max-width:575.98px){
+  .sub-band{padding:1rem .9rem}
+  .week{gap:.2rem}
+  .week .d{font-size:.55rem;letter-spacing:.06em}
+  .week .r{font-size:1rem}
+  .week .w{font-size:.58rem}
+}
+@media (prefers-reduced-motion:reduce){ .perk{transition:none}.perk:hover{transform:none} }

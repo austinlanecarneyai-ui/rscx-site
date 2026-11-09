@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en" data-bs-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skilling &amp; Loot &mdash; RSC Continuum</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
+<link href="../assets/stone.css" rel="stylesheet">
+<link href="../assets/overgrown.css" rel="stylesheet">
+<link href="../assets/subscriber.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="plate-wrap">
+  <a href="../index.html" aria-label="RSC Continuum home"><img src="../assets/plate-continuum.png" alt="RSC Continuum" width="1184" height="544"></a>
+</div>
+
+<div class="container-xl px-2 px-sm-3">
+  <div class="frame">
+    <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
+    <div class="well">
+
+      <header class="well-head">
+        <h1>New in RSC Continuum</h1>
+        <p>Features &middot; what this world adds to Classic</p>
+      </header>
+      <div class="rule"></div>
+
+      <div class="row g-0">
+        <aside class="col-lg-3 side">
+          <nav class="nav flex-column stone-nav" aria-label="Main">
+            <a class="nav-link" href="../index.html">Home</a>
+            <a class="nav-link active" aria-current="page" href="index.html">Features</a>
+            <a class="nav-link" href="../skills.html">Skills</a>
+            <a class="nav-link" href="../bestiary.html">Bestiary</a>
+            <a class="nav-link" href="../quests.html">Quests</a>
+            <a class="nav-link" href="../estates.html">Estates</a>
+            <a class="nav-link nav-sub" href="../subscribe.html">Subscribe</a>
+            <div class="sep" role="separator"></div>
+            <a class="nav-link" href="../accounts/index.html">Account</a>
+            <a class="nav-link" href="https://austinlanecarneyai-ui.github.io/orsc-client/">Download</a>
+          </nav>
+          <div class="side-sep d-none d-lg-block"></div>
+          <div class="nav-label">Features</div>
+          <nav class="nav flex-column stone-nav sub" aria-label="Features">
+            <!--FEATURE-NAV-->
+            <a class="nav-link" href="the-hunted.html">The Hunted</a>
+            <a class="nav-link" href="raids.html">Raids &amp; Road Folk</a>
+            <a class="nav-link" href="atmosphere.html">Day, Night &amp; Weather</a>
+            <a class="nav-link" href="volcano.html">The North-Wild Volcano</a>
+            <a class="nav-link" href="portals.html">Portals &amp; Dungeons</a>
+            <a class="nav-link" href="dragon.html">Dragon Arms</a>
+            <a class="nav-link" href="combat.html">Combat</a>
+            <a class="nav-link" href="magic.html">Summons, Wands &amp; Faith</a>
+            <a class="nav-link active" aria-current="page" href="skilling.html">Skilling &amp; Loot</a>
+            <a class="nav-link" href="quests.html">Quests</a>
+            <a class="nav-link" href="bank-clans.html">Bank, Clans &amp; Parties</a>
+            <a class="nav-link" href="client.html">Your Client</a>
+            <!--/FEATURE-NAV-->
+          </nav>
+        </aside>
+
+        <main class="col-lg-9 content ps-lg-4">
+          <div class="crumbs"><a href="../index.html">Home</a> / <a href="index.html">Features</a> / <span>Skilling &amp; Loot</span></div>
+          <h2 class="page-title">Skilling &amp; Loot</h2>
+
+          <div class="row g-4">
+            <div class="col-md-8 prose">
+              <p class="lead-in">RSC Continuum keeps Classic&rsquo;s skills and cuts out the dead time around them. <b>Mining carts</b>
+                and the <b>Fisherman&rsquo;s Icebox</b> bank your haul where you work, <b>gem finds</b> come three times as often,
+                better <b>pickaxes</b> really mine faster, <b>rune rocks</b> last for several ores, every metal&rsquo;s
+                <b>smithing</b> opens at one level, monsters near mines <b>drop ore</b>, <b>rune drops</b> come five times over,
+                and <b>::xp</b> freezes your levels when you want to stay where you are.</p>
+              <p>Underneath it all the world runs a few <b>Classic rules, tuned</b>: actions run in batches, rocks can give more
+                than one ore, fish bite twice as often and a knife gets arrow shafts out of any log. None of it needs a quest.</p>
+              <div class="toc"><b>On this page</b><ol>
+                <li><a href="#carts">Mining carts</a></li>
+                <li><a href="#icebox">Fisherman&rsquo;s Icebox</a></li>
+                <li><a href="#gems">Gem finds &times;3</a></li>
+                <li><a href="#pickaxes">Pickaxe tiers</a></li>
+                <li><a href="#rocks">Rune rocks</a></li>
+                <li><a href="#smithing">Smithing tiers</a></li>
+                <li><a href="#ore-drops">Ore drops</a></li>
+                <li><a href="#runes">Rune loot &times;5</a></li>
+                <li><a href="#xp">::xp freeze</a></li>
+                <li><a href="#rules">Classic rules, tuned</a></li>
+                <li><a href="#changes">Changes</a></li>
+                <li><a href="#trivia">Trivia</a></li>
+              </ol></div>
+            </div>
+            <div class="col-md-4">
+              <aside class="infobox">
+                <div class="ib-head">Skilling &amp; Loot</div>
+                <div class="ib-img"><img src="media/skilling/guild-cart.png" alt="A player beside the mine cart at the foot of the Mining Guild ladder" width="640" height="367"></div>
+                <table>
+                  <tr><th>Released</th><td>4 Sep 2026</td></tr>
+                  <tr><th>Members</th><td>Mixed</td></tr>
+                  <tr><th>Where</th><td>Mines, Musa Point, the Fishing Guild, anvils, furnaces and monsters near mines</td></tr>
+                  <tr><th>Requirements</th><td>None beyond each skill&rsquo;s usual levels</td></tr>
+                  <tr><th>Covers</th><td>Mining carts, Icebox, gem finds, pickaxe tiers, rune rocks, smithing tiers, ore drops, rune loot, ::xp, tuned rules, Falador wall handholds</td></tr>
+                </table>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Mining carts -->
+          <h2 class="sec-title" id="carts">Mining carts <small>bank it at the rock face</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>Where</h3>
+              <ul>
+                <li><b>The Mining Guild</b> under Falador, three tiles from the ladder.</li>
+                <li><b>The Crafting Guild</b>, against the west wall of the mine, level with the clay, between the silver and the gold.</li>
+                <li><b>Every mine in the Wilderness</b>: the first mine over the ditch (level 6), the coal mine above Edgeville (8&ndash;10),
+                  the big mithril, coal and adamantite mine (29&ndash;31), the four adamantite rocks (35), the underground runite rock (44),
+                  and the deep coal, mithril and copper mines at 54&ndash;56. The surface runite rocks at level 45&ndash;46 have <b>no cart</b>.</li>
+              </ul>
+              <h3>Requirements</h3>
+              <p>None for the cart itself. You still need Mining 60 to enter the Mining Guild, and Crafting 40 and a brown apron for
+                the Crafting Guild.</p>
+              <h3>How it works</h3>
+              <p>Search the <b>Mine Cart</b> and every <b>ore, gem and bar</b> you are carrying goes straight to your bank. One press,
+                no window. Nothing comes out: a cart is not a bank, so you cannot withdraw, re-supply or gear up there. Certificates
+                and anything else stay in your pack.</p>
+              <p>In the Wilderness the cart saves the walk, not the danger. You are still standing in the Wilderness while you mine and
+                while you search the cart, and the bones and skulls scattered round each one are there for a reason.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-153.png" alt="Mithril ore">Ore</figure>
+                <figure><img src="media/skilling/icon-159.png" alt="Uncut emerald">Gems</figure>
+                <figure><img src="media/skilling/icon-173.png" alt="Mithril bar">Bars</figure>
+              </div>
+              <p class="small text-secondary">Item art. The three things a cart takes.</p>
+            </div>
+          </div>
+
+          <!-- Icebox -->
+          <h2 class="sec-title" id="icebox">Fisherman&rsquo;s Icebox <small>Karamja&rsquo;s missing bank</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>Where</h3>
+              <ul>
+                <li><b>Musa Point, Karamja</b>, at the foot of the pier, 9 tiles from the southern lobster and swordfish spot and 15
+                  from the northern one. A signpost stands beside it on the side you arrive from.</li>
+                <li><b>The Fishing Guild</b>, on the tile closest to all five of the guild&rsquo;s fishing spots, again with a signpost.</li>
+              </ul>
+              <h3>How it works</h3>
+              <p>Karamja has no bank: the nearest one is across the sea in Port Sarim, so a lobster trip used to be mostly boat. Choose
+                <b>Deposit fish</b> on the icebox and every <b>raw and cooked fish</b> you carry goes to your bank in one press.</p>
+              <p>It takes 18 kinds of raw fish and 19 kinds of cooked fish. It leaves alone burnt fish (drop those), certificates,
+                oyster pearls and every piece of <b>fishing gear</b>, so your lobster pot and harpoon stay in your hands. Like the carts,
+                it is one way: nothing can be taken out. A fish only leaves your pack once the bank has taken it.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-372.png" alt="Raw lobster">Raw lobster</figure>
+                <figure><img src="media/skilling/icon-373.png" alt="Lobster">Lobster</figure>
+                <figure><img src="media/skilling/icon-370.png" alt="Swordfish">Swordfish</figure>
+              </div>
+              <p class="small text-secondary">Item art. Raw or cooked, it all goes in.</p>
+            </div>
+          </div>
+
+          <!-- Gem finds -->
+          <h2 class="sec-title" id="gems">Gem finds &times;3 <small>more uncut gems from ore</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>How it works</h3>
+              <p>Every successful swing at an ore rock has a chance to turn up an uncut gem <b>instead</b> of the ore. That chance is
+                now three times the Classic rate, and the charged dragonstone amulet still doubles it.</p>
+              <div class="table-frame table-responsive mb-3">
+                <table class="table table-bordered data">
+                  <thead><tr><th scope="col">Per successful ore</th><th scope="col" class="num">Was</th><th scope="col" class="num">Now</th><th scope="col" class="num">Ores per gem</th></tr></thead>
+                  <tbody>
+                    <tr><td>Gem chance</td><td class="num">0.5%</td><td class="num">1.5%</td><td class="num">about 67</td></tr>
+                    <tr class="hl"><td>Wearing a charged dragonstone amulet</td><td class="num">1.0%</td><td class="num">3.0%</td><td class="num">about 33</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>Which gem you get is unchanged: roughly 4 sapphires, 3 emeralds, 2 rubies and 1 diamond in every ten. Gem rocks and the
+                ring of the prospector work as before. A gem ends your batch, so you will click the rock again three times as often.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-160.png" alt="Uncut sapphire">Sapphire</figure>
+                <figure><img src="media/skilling/icon-159.png" alt="Uncut emerald">Emerald</figure>
+                <figure><img src="media/skilling/icon-158.png" alt="Uncut ruby">Ruby</figure>
+                <figure><img src="media/skilling/icon-157.png" alt="Uncut diamond">Diamond</figure>
+                <figure><img src="media/skilling/icon-597.png" alt="Charged dragonstone amulet">Charged amulet</figure>
+              </div>
+              <p class="small text-secondary">Item art.</p>
+            </div>
+          </div>
+
+          <!-- Pickaxes -->
+          <h2 class="sec-title" id="pickaxes">Pickaxe tiers <small>a rune pickaxe doubles your odds</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>How it works</h3>
+              <p>In Classic a better pickaxe added only a point or two to your chance of mining a rock. Now each tier also
+                <b>multiplies</b> that chance, on top of the old bonus, at ore rocks and gem rocks alike. A rock above your level is
+                still out of reach, and nothing goes above 99.2%.</p>
+              <p>The multipliers: iron <b>&times;1.05</b>, steel <b>&times;1.10</b>, mithril <b>&times;1.20</b>, adamant
+                <b>&times;1.40</b> and rune <b>&times;2</b>. Bronze stays as it was.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-156.png" alt="Bronze pickaxe">Bronze</figure>
+                <figure><img src="media/skilling/icon-1258.png" alt="Iron pickaxe">Iron</figure>
+                <figure><img src="media/skilling/icon-1259.png" alt="Steel pickaxe">Steel</figure>
+                <figure><img src="media/skilling/icon-1260.png" alt="Mithril pickaxe">Mithril</figure>
+                <figure><img src="media/skilling/icon-1261.png" alt="Adamantite pickaxe">Adamant</figure>
+                <figure><img src="media/skilling/icon-1262.png" alt="Rune pickaxe">Rune</figure>
+              </div>
+              <p class="small text-secondary">Item art. Every pickaxe can now be smithed at the anvil, too.</p>
+            </div>
+          </div>
+          <div class="prose">
+            <h3>Chance per swing</h3>
+            <p>What each pickaxe gives at the level where a rock first opens, and for runite at 99.</p>
+          </div>
+          <div class="table-frame table-responsive mb-3">
+            <table class="table table-bordered data">
+              <thead><tr><th scope="col">Rock</th><th scope="col" class="num">Level</th><th scope="col" class="num">Bronze</th><th scope="col" class="num">Iron</th><th scope="col" class="num">Steel</th><th scope="col" class="num">Mithril</th><th scope="col" class="num">Adamant</th><th scope="col" class="num">Rune</th></tr></thead>
+              <tbody>
+                <tr><td>Coal</td><td class="num">30</td><td class="num">19.5%</td><td class="num">21.3%</td><td class="num">23.2%</td><td class="num">27.2%</td><td class="num">36.1%</td><td class="num">64.1%</td></tr>
+                <tr><td>Gem rock</td><td class="num">40</td><td class="num">15.6%</td><td class="num">16.4%</td><td class="num">17.2%</td><td class="num">18.8%</td><td class="num">21.9%</td><td class="num">31.3%</td></tr>
+                <tr><td>Mithril</td><td class="num">55</td><td class="num">10.2%</td><td class="num">11.5%</td><td class="num">12.9%</td><td class="num">15.9%</td><td class="num">23.0%</td><td class="num">45.3%</td></tr>
+                <tr><td>Adamantite</td><td class="num">70</td><td class="num">3.9%</td><td class="num">4.9%</td><td class="num">6.0%</td><td class="num">8.4%</td><td class="num">14.2%</td><td class="num">32.8%</td></tr>
+                <tr><td>Runite</td><td class="num">85</td><td class="num">0.8%</td><td class="num">0.8%</td><td class="num">0.9%</td><td class="num">1.9%</td><td class="num">6.6%</td><td class="num">21.9%</td></tr>
+                <tr class="hl"><td>Runite</td><td class="num">99</td><td class="num">9.4%</td><td class="num">10.7%</td><td class="num">12.0%</td><td class="num">15.0%</td><td class="num">21.9%</td><td class="num">43.8%</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Rocks -->
+          <h2 class="sec-title" id="rocks">Rune rocks <small>three ores before rubble</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>How it works</h3>
+              <p>A Classic rune rock gave a single ore four times in five and then sat as rubble for 15 minutes. On RSC Continuum a rune rock
+                <b>cannot</b> turn to rubble for its first three ores. From the fourth ore on, each ore has a <b>58%</b> chance of
+                being the last, and the ore that empties the rock is still yours. So every rune rock gives at least 4 ores and
+                <b>4.72 on average</b>, against 1.27 before.</p>
+              <p>The rarer rocks also come back sooner. With both changes a rune rock gives roughly eleven times the rune per hour.
+                The count belongs to the rock, so it is shared by everyone mining it.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="table-frame table-responsive mb-3">
+                <table class="table table-bordered data">
+                  <thead><tr><th scope="col">Rock</th><th scope="col" class="num">Level</th><th scope="col" class="num">Respawn</th><th scope="col" class="num">Was</th></tr></thead>
+                  <tbody>
+                    <tr><td>Mithril</td><td class="num">55</td><td class="num">1 min</td><td class="num">110 s</td></tr>
+                    <tr><td>Adamantite</td><td class="num">70</td><td class="num">2 min</td><td class="num">220 s</td></tr>
+                    <tr class="hl"><td>Runite</td><td class="num">85</td><td class="num">5 min</td><td class="num">900 s</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="icons">
+                <figure><img src="media/skilling/icon-409.png" alt="Runite ore">Runite ore</figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Smithing -->
+          <h2 class="sec-title" id="smithing">Smithing tiers <small>one level per metal</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>Where</h3>
+              <p>Every anvil and every furnace.</p>
+              <h3>How it works</h3>
+              <p>In Classic each item had its own level, so a metal took 17 or 18 levels to open fully. Now <b>everything made from a
+                metal opens at one level</b>, the way wearing it does: dagger to platebody, arrowheads, dart tips, throwing knives,
+                chain and plate, and now <b>pickaxes</b> too, which the anvil&rsquo;s axe menu offers for every metal. Smelting the bar
+                follows the same ladder.</p>
+              <p>Gold and silver are not anvil metals and keep their Classic levels: silver smelts at 20, gold at 40, and gold
+                smithing stays at 50. Nails open with steel and bronze wire with bronze. The Smithing guide in your skills tab shows
+                the new levels.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="table-frame table-responsive mb-3">
+                <table class="table table-bordered data">
+                  <thead><tr><th scope="col">Metal</th><th scope="col" class="num">Level</th><th scope="col" class="num">Was</th></tr></thead>
+                  <tbody>
+                    <tr><td>Bronze</td><td class="num">1</td><td class="num">1&ndash;18</td></tr>
+                    <tr><td>Iron</td><td class="num">20</td><td class="num">15&ndash;33</td></tr>
+                    <tr><td>Steel</td><td class="num">40</td><td class="num">30&ndash;48</td></tr>
+                    <tr><td>Mithril</td><td class="num">60</td><td class="num">50&ndash;68</td></tr>
+                    <tr><td>Adamantite</td><td class="num">70</td><td class="num">70&ndash;88</td></tr>
+                    <tr><td>Runite</td><td class="num">80</td><td class="num">85&ndash;99</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="icons">
+                <figure><img src="media/skilling/icon-169.png" alt="Bronze bar">Bronze</figure>
+                <figure><img src="media/skilling/icon-170.png" alt="Iron bar">Iron</figure>
+                <figure><img src="media/skilling/icon-171.png" alt="Steel bar">Steel</figure>
+                <figure><img src="media/skilling/icon-173.png" alt="Mithril bar">Mithril</figure>
+                <figure><img src="media/skilling/icon-174.png" alt="Adamantite bar">Adamantite</figure>
+                <figure><img src="media/skilling/icon-408.png" alt="Runite bar">Runite</figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ore drops -->
+          <h2 class="sec-title" id="ore-drops">Ore drops <small>noted ore from the locals</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>Where</h3>
+              <p>Goblins, dwarves, hobgoblins, the goblin guard, earth warriors and chaos dwarves: the creatures that live near mines.</p>
+              <h3>How it works</h3>
+              <p>Each kill has a chance to drop a <b>noted pile of one ore</b> on top of the creature&rsquo;s usual loot, never instead
+                of it. The pile looks like a certificate on the ground and in your pack, takes one slot, and turns back into ore when
+                you withdraw it from the bank as items. Piles run from a handful of ore up to several dozen coal from a chaos dwarf.</p>
+              <p>The amounts are set so the best ore a creature carries pays roughly half of what mining it would. <b>Runite</b> never drops: it stays a
+                miner&rsquo;s ore.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-517.png" alt="Noted ore, drawn as a certificate">Noted ore</figure>
+                <figure><img src="media/skilling/icon-155.png" alt="Coal">Coal</figure>
+                <figure><img src="media/skilling/icon-154.png" alt="Adamantite ore">Adamantite</figure>
+              </div>
+              <p class="small text-secondary">Item art.</p>
+            </div>
+          </div>
+          <div class="table-frame table-responsive mb-3">
+            <table class="table table-bordered data">
+              <thead><tr><th scope="col">Creature</th><th scope="col" class="num">Level</th><th scope="col" class="num">Chance a kill</th><th scope="col">Ores it can drop</th></tr></thead>
+              <tbody>
+                <tr><td>Goblin</td><td class="num">7</td><td class="num">1 in 16</td><td>Copper, tin</td></tr>
+                <tr><td>Goblin</td><td class="num">13</td><td class="num">1 in 12</td><td>Copper, tin, iron</td></tr>
+                <tr><td>Dwarf</td><td class="num">18</td><td class="num">1 in 10</td><td>Copper, tin, iron, coal</td></tr>
+                <tr><td>Goblin</td><td class="num">19</td><td class="num">1 in 10</td><td>Copper, tin, iron</td></tr>
+                <tr><td>Mountain Dwarf</td><td class="num">28</td><td class="num">1 in 8</td><td>Iron, coal</td></tr>
+                <tr><td>Hobgoblin (Wilderness mine)</td><td class="num">32</td><td class="num">1 in 6</td><td>Iron, coal, mithril</td></tr>
+                <tr><td>Hobgoblin</td><td class="num">48</td><td class="num">1 in 6</td><td>Iron, coal, mithril</td></tr>
+                <tr><td>Goblin guard</td><td class="num">48</td><td class="num">1 in 8</td><td>Iron, coal, mithril</td></tr>
+                <tr><td>Earth warrior</td><td class="num">52</td><td class="num">1 in 6</td><td>Coal, mithril</td></tr>
+                <tr class="hl"><td>Chaos Dwarf</td><td class="num">59</td><td class="num">1 in 5</td><td>Coal, mithril, adamantite</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Rune loot -->
+          <h2 class="sec-title" id="runes">Rune loot &times;5 <small>bigger stacks, same odds</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>How it works</h3>
+              <p>Every rune you get from a <b>monster drop</b>, a <b>thieving chest</b>, a <b>pickpocket</b> or a <b>rune lying in the
+                world</b> arrives five times over. The chance of the drop is unchanged; only the stack is bigger, and runes stack, so
+                it never costs a slot. Coins and everything else in the same loot stay as they were.</p>
+              <p>It counts the fourteen runes only: Fire, Water, Air, Earth, Mind, Body, Life, Death, Nature, Chaos, Law, Cosmic,
+                Blood and Soul. Quest rewards, shops and runes other players drop are not multiplied.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="table-frame table-responsive mb-3">
+                <table class="table table-bordered data">
+                  <thead><tr><th scope="col">Source</th><th scope="col" class="num">Was</th><th scope="col" class="num">Now</th></tr></thead>
+                  <tbody>
+                    <tr><td>Fire giant, fire runes</td><td class="num">100</td><td class="num">500</td></tr>
+                    <tr><td>King Black Dragon, air or fire</td><td class="num">70</td><td class="num">350</td></tr>
+                    <tr><td>Nature-rune chest</td><td class="num">1</td><td class="num">5</td></tr>
+                    <tr><td>Ardougne castle blood chest</td><td class="num">2</td><td class="num">10</td></tr>
+                    <tr><td>Rogue, air runes</td><td class="num">8</td><td class="num">40</td></tr>
+                    <tr><td>Paladin, chaos runes</td><td class="num">1</td><td class="num">5</td></tr>
+                    <tr><td>All 37 rune spawns</td><td class="num">79</td><td class="num">395</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="icons">
+                <figure><img src="media/skilling/icon-31.png" alt="Fire rune">Fire</figure>
+                <figure><img src="media/skilling/icon-40.png" alt="Nature rune">Nature</figure>
+                <figure><img src="media/skilling/icon-38.png" alt="Death rune">Death</figure>
+                <figure><img src="media/skilling/icon-619.png" alt="Blood rune">Blood</figure>
+              </div>
+            </div>
+          </div>
+
+          <!-- XP -->
+          <h2 class="sec-title" id="xp">::xp freeze <small>stay the level you are</small></h2>
+          <div class="prose">
+            <h3>How it works</h3>
+            <p><b>Fatigue is switched off</b> on RSC Continuum: there is no fatigue bar and you never need to sleep to keep skilling. In its
+              place, any player can freeze their own experience at will, which is what a low-level fighter needs to stay inside a
+              combat bracket.</p>
+            <p>Experience freezes in two halves. <b>Combat</b> is Attack, Defense, Strength, Hits, Ranged, Prayer and Magic;
+              <b>skill</b> is everything else. So a level-3 skiller can keep earning Cooking while a quest&rsquo;s Attack reward is turned away.</p>
+          </div>
+          <div class="table-frame table-responsive mb-3">
+            <table class="table table-bordered data">
+              <thead><tr><th scope="col">Do this</th><th scope="col">What happens</th></tr></thead>
+              <tbody>
+                <tr><td><b>::xp</b></td><td>Freezes everything still gaining; if everything is already frozen, thaws both halves</td></tr>
+                <tr><td><b>::xp off</b> / <b>::xp on</b></td><td>Both halves off or on</td></tr>
+                <tr><td><b>::xp combat off</b> / <b>on</b></td><td>Combat experience only</td></tr>
+                <tr><td><b>::xp skill off</b> / <b>on</b></td><td>Skill experience only</td></tr>
+                <tr><td>General settings tab</td><td><b>Combat experience</b> and <b>Skill experience</b> rows, reachable with the controller too</td></tr>
+                <tr><td>A bed or sleeping bag</td><td>Still toggles both halves, as in Classic</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="prose">
+            <p>The stats panel shows <b>Combat xp on/off</b> beside your combat level and <b>Skill xp on/off</b> beside your skill
+              total. The setting is kept when you log out. The command only ever acts on you. A quest reward paid while frozen is
+              <b>declined</b>, not saved for later: the game tells you how much you passed on.</p>
+          </div>
+
+          <!-- Rules -->
+          <h2 class="sec-title" id="rules">Classic rules, tuned <small>the world&rsquo;s ground rules</small></h2>
+          <div class="row g-4 prose">
+            <div class="col-md-7">
+              <h3>Batching</h3>
+              <p>Gathering and making run in <b>batches</b>: one click keeps you mining, fishing, smelting or smithing until the batch
+                ends, instead of one click per swing. A better pickaxe keeps a batch going longer, and finding a gem ends one.</p>
+              <h3>Rocks that last</h3>
+              <p>A rock no longer always turns to rubble after one ore. After each ore it rolls its own chance of running out, so a rock
+                can give several ores before it needs to respawn. Rune rocks go further still (see <a href="#rocks">Rune rocks</a>).</p>
+              <h3>Fishing &times;2</h3>
+              <p>Every fishing attempt is <b>twice as likely</b> to catch something, with the mix of fish at each spot unchanged: at
+                its own level, a shrimp catch goes from 19% to 38% a try, lobster from 16% to 32% and swordfish from 11% to 22%.</p>
+              <h3>Arrow shafts from every log</h3>
+              <p>A knife on <b>any</b> log offers arrow shafts, more from better logs: 10 from plain logs, then 15, 20, 25, 30 and 35
+                from oak, willow, maple, yew and magic. Every log pays the same Fletching experience per shaft as a plain log.</p>
+              <h3>Falador&rsquo;s wall handholds</h3>
+              <p>The handholds on Falador&rsquo;s east wall climb <b>both ways</b>: in from outside as they always did, and now out
+                from inside too. Agility 5 either way, with the same experience.</p>
+            </div>
+            <div class="col-md-5">
+              <div class="icons">
+                <figure><img src="media/skilling/icon-14.png" alt="Logs">Logs</figure>
+                <figure><img src="media/skilling/icon-636.png" alt="Magic logs">Magic logs</figure>
+                <figure><img src="media/skilling/icon-280.png" alt="Arrow shafts">Arrow shafts</figure>
+              </div>
+              <p class="small text-secondary">Item art. 35 shafts from a magic log.</p>
+            </div>
+          </div>
+
+          <h2 class="sec-title" id="changes">Changes <small>update history</small></h2>
+          <div class="table-frame table-responsive">
+            <table class="table table-bordered data">
+              <thead><tr><th scope="col" class="date">Date</th><th scope="col">Change</th></tr></thead>
+              <tbody>
+                <tr><td>4 Sep 2026</td><td>The world opens with batching, rocks that last, fatigue switched off, the <b>::xp</b> freeze and a mine cart in the Mining Guild.</td></tr>
+                <tr><td>5 Sep 2026</td><td>The Fisherman&rsquo;s Icebox arrives on Karamja, beside the Musa Point general store.</td></tr>
+                <tr><td>7 Sep 2026</td><td>The icebox moves to the foot of the pier, with a signpost. A second icebox stands in the Fishing Guild.</td></tr>
+                <tr><td>7 Sep 2026</td><td>A mine cart in every Wilderness mine, with bones around it. Fishing catches twice as often.</td></tr>
+                <tr><td>11 Sep 2026</td><td>Gem finds while mining ore tripled. Better pickaxes multiply your chance of mining a rock.</td></tr>
+                <tr><td>12 Sep 2026</td><td>Smithing tiers: everything made from a metal opens at one level, at the anvil and the furnace. Iron opens at 20, lowered from 30 the same day.</td></tr>
+                <tr><td>12 Sep 2026</td><td>Pickaxes of every metal can be smithed at the anvil.</td></tr>
+                <tr><td>13 Sep 2026</td><td>Runes from drops, thieving and world spawns come five times over.</td></tr>
+                <tr><td>14 Sep 2026</td><td>The surface runite rocks in the Wilderness lose their cart.</td></tr>
+                <tr><td>14 Sep 2026</td><td>A knife makes arrow shafts from every kind of log.</td></tr>
+                <tr><td>14 Sep 2026</td><td>The experience freeze splits into combat and skill halves, each with its own settings row.</td></tr>
+                <tr><td>15 Sep 2026</td><td>A mine cart in the Crafting Guild.</td></tr>
+                <tr><td>27 Sep 2026</td><td>Goblins, dwarves, hobgoblins and their neighbours drop noted ore.</td></tr>
+                <tr><td>4 Oct 2026</td><td>Rune rocks give three ores before they can run out. Mithril, adamantite and runite rocks respawn in 1, 2 and 5 minutes.</td></tr>
+                <tr><td>17 Oct 2026</td><td>Falador&rsquo;s east wall handholds climb out of town as well as in, at Agility 5.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2 class="sec-title" id="trivia">Trivia</h2>
+          <ul class="prose">
+            <li>The bones around the Wilderness carts were asked for so that each mine &ldquo;gives the look as though people tend to die
+              near it&rdquo;. Every pile is pure scenery: there is nothing to click.</li>
+            <li>The icebox first stood beside the Musa Point general store. Moving it to the pier cut the walk to the nearest lobster
+              spot from 30 tiles to 9.</li>
+            <li>Under the Classic rule, 99 rune rocks in 100 ran out before giving a fourth ore. On RSC Continuum none do.</li>
+            <li>The runite rocks at Wilderness level 45&ndash;46 are the only mine in the Wilderness without a cart, on purpose. The
+              lone underground runite rock kept its own.</li>
+          </ul>
+
+          <h2 class="sec-title" id="see-also">See also</h2>
+          <ul class="prose">
+            <li><a href="dragon.html">Dragon Arms</a> &ndash; dragonite smithing at 90 and the dragon set.</li>
+            <li><a href="bank-clans.html">Bank, Clans &amp; Parties</a> &ndash; withdraw as certificate, bank presets and sorting.</li>
+            <li><a href="quests.html">Quests</a> &ndash; quest coin rewards &times;20 and the Quest Guide.</li>
+            <li><a href="../estates.html">Player Estates</a> &ndash; Carpentry and a house of your own.</li>
+          </ul>
+        </main>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

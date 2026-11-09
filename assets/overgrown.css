@@ -1,0 +1,102 @@
+/* Overgrown Keep frame (2026-11-07). Loaded after stone.css (or index.html's inline style).
+   Pixel-brick border cut from frame-art/frame-1-overgrown-keep.jpg (overgrown/frame-9slice.png),
+   plus ivy overlays cut from the same concept (overgrown/ivy/). Sprite offsets are in concept px
+   and are scaled by --iv (CSS px per concept px). */
+
+html,body{overflow-x:clip} /* ivy spills past the frame; never let it make the page scroll sideways */
+
+.frame{
+  --iv:1.1025; --bw:36px;
+  padding:0; border-radius:0;
+  background:var(--well,#020305);
+  border:var(--bw) solid transparent;
+  border-image:url("overgrown/frame-9slice.png") 35 / var(--bw) / 0 round;
+  box-shadow:0 14px 34px rgba(0,0,0,.85);
+}
+.frame > .rivet{display:none}
+.frame > .well{border-radius:4px;box-shadow:inset 0 0 40px rgba(0,0,0,.95)}
+
+/* ivy over the frame: one overlay box reaching 150/40/45 concept px past the frame's border box */
+.frame::before{
+  content:""; position:absolute; z-index:5; pointer-events:none;
+  top:calc(var(--bw) * -1 - 150px * var(--iv));
+  left:calc(var(--bw) * -1 - 40px * var(--iv));
+  right:calc(var(--bw) * -1 - 40px * var(--iv));
+  bottom:calc(var(--bw) * -1 - 45px * var(--iv));
+  background-repeat:no-repeat;
+  background-image:
+    url("overgrown/ivy/ivy-tl.png"),
+    url("overgrown/ivy/ivy-top.png"),
+    url("overgrown/ivy/ivy-tr.png"),
+    url("overgrown/ivy/ivy-side-l.png"),
+    url("overgrown/ivy/ivy-side-r.png"),
+    url("overgrown/ivy/ivy-bl.png"),
+    url("overgrown/ivy/ivy-br.png");
+  background-position:
+    left calc(14px * var(--iv)) top calc(104px * var(--iv)),
+    left calc(250px * var(--iv)) top calc(57px * var(--iv)),
+    right calc(13px * var(--iv)) top calc(17px * var(--iv)),
+    left calc(18px * var(--iv)) bottom calc(180px * var(--iv)),
+    right calc(37px * var(--iv)) bottom calc(180px * var(--iv)),
+    left calc(17px * var(--iv)) bottom calc(4px * var(--iv)),
+    right calc(20px * var(--iv)) bottom calc(4px * var(--iv));
+  background-size:
+    calc(236px * var(--iv)) calc(224px * var(--iv)),
+    calc(140px * var(--iv)) calc(86px * var(--iv)),
+    calc(301px * var(--iv)) calc(342px * var(--iv)),
+    calc(75px * var(--iv)) calc(119px * var(--iv)),
+    calc(61px * var(--iv)) calc(92px * var(--iv)),
+    calc(227px * var(--iv)) calc(176px * var(--iv)),
+    calc(239px * var(--iv)) calc(176px * var(--iv));
+}
+
+/* ivy over the logo plate. The concept plate is 358 concept px wide; u = one concept px at the
+   plate's real width (the image box is the plate-wrap minus its 16px side padding). */
+.plate-wrap{container-type:inline-size;--u:calc((100cqw - 32px) / 358)}
+.plate-wrap::before,.plate-wrap::after{
+  content:""; position:absolute; z-index:3; pointer-events:none;
+  background:no-repeat 0 0 / 100% 100%;
+}
+.plate-wrap::before{
+  background-image:url("overgrown/ivy/ivy-plate-l.png");
+  left:calc(16px + var(--u) * -62); top:calc(var(--u) * -15);
+  width:calc(var(--u) * 150); height:calc(var(--u) * 177);
+}
+.plate-wrap::after{
+  background-image:url("overgrown/ivy/ivy-plate-r.png");
+  left:calc(16px + var(--u) * 358); top:calc(var(--u) * 70);
+  width:calc(var(--u) * 52); height:calc(var(--u) * 64);
+}
+
+/* the bricks are thicker than the old 14px steel; grow the frame outward by the difference so the
+   panel keeps its old width (no rewrapping) */
+.frame{margin-left:calc(14px - var(--bw));margin-right:calc(14px - var(--bw))}
+
+@media (max-width:991.98px){ .frame{--iv:.8;--bw:28px} }
+@media (max-width:575.98px){
+  .frame{--iv:.5;--bw:18px;margin-left:-4px;margin-right:-4px}
+  .frame > .well{border-radius:3px}
+}
+@media (prefers-reduced-motion:reduce){ .plate-wrap a::after{animation:none} }
+
+/* Small widths: the nav is a clean three-column grid, every label starting on the same column line.
+   A short last row is closed up by letting its last item span the spare columns. */
+@media (max-width:991.98px){
+  nav.stone-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.35rem}
+  nav.stone-nav .nav-link{display:flex;align-items:center;min-height:2.5rem;text-align:left;line-height:1.15;min-width:0}
+  nav.stone-nav .nav-link::before{flex:none}
+  nav.stone-nav a.nav-link:last-of-type:nth-of-type(3n+2){grid-column:span 2}
+  nav.stone-nav a.nav-link:last-of-type:nth-of-type(3n+1){grid-column:span 3}
+}
+@media (max-width:575.98px){
+  nav.stone-nav .nav-link,nav.stone-nav.sub .nav-link{font-size:.68rem;letter-spacing:.04em;padding:.4rem .4rem}
+  nav.stone-nav .nav-link::before{margin-right:.4rem}
+}
+@media (max-width:429.98px){
+  nav.stone-nav{gap:.25rem}
+  nav.stone-nav .nav-link,nav.stone-nav.sub .nav-link{font-size:.6rem;letter-spacing:.01em;padding:.35rem .3rem}
+  nav.stone-nav .nav-link::before{width:5px;height:5px;margin-right:.3rem}
+}
+@media (max-width:339.98px){
+  nav.stone-nav .nav-link,nav.stone-nav.sub .nav-link{font-size:.54rem;letter-spacing:0}
+}

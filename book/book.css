@@ -1,0 +1,181 @@
+/* The skill book: an open wizard's book (AI art) with the pages laid over its blank paper.
+   Each version sets the art, the page boxes (percent of the art), the ink and the tab style.
+   The book is sized in cqw and everything on a page in em of the page's own font,
+   so a spread keeps its layout at any width; --fs scales a version whose pages are shorter. */
+.book-wrap{container-type:inline-size;position:relative;margin:.4rem 0 1rem}
+.book-wrap.tabs-top{padding-top:3.6cqw}
+.book-wrap.tabs-bottom{padding-bottom:2.5cqw}
+.book{position:relative;container-type:inline-size;user-select:none}
+.book .art{display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 1.2cqw 1.6cqw rgba(0,0,0,.85))}
+
+/* page boxes, from the measured art */
+.page,.leaf{position:absolute;top:var(--y0);height:calc(var(--y1) - var(--y0))}
+.page.left,.leaf.on-left{left:var(--x0);width:calc(var(--mid) - var(--x0))}
+.page.right,.leaf.on-right{left:var(--mid);width:calc(var(--x1) - var(--mid))}
+.pg{position:absolute;inset:0;padding:var(--pad-top,6%) var(--pad-in,8%) var(--pad-bot,7%) var(--pad-out,9.5%);overflow:hidden;color:var(--ink);
+  font:calc(1.42cqw * var(--fs,1))/1.38 Georgia,"Times New Roman",serif}
+.right .pg,.face.r .pg{padding:var(--pad-top,6%) var(--pad-out,9.5%) var(--pad-bot,7%) var(--pad-in,8%)}
+
+/* the turning leaf: two faces, each painted with its own half of the art so it hides what is under it
+   (the page sets .face's background-image, so the art's path resolves against the page, not this file) */
+.leaf{display:none;z-index:4;transform-style:preserve-3d;pointer-events:none}
+.leaf.on{display:block}
+.leaf.on-right{transform-origin:left center}
+.leaf.on-left{transform-origin:right center}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background-repeat:no-repeat;image-rendering:pixelated;box-shadow:inset 0 0 2cqw rgba(0,0,0,.25)}
+.face.l{background-size:var(--bgl-size) auto;background-position:var(--bgl-x) var(--bgl-y)}
+.face.r{background-size:var(--bgr-size) auto;background-position:var(--bgr-x) var(--bgr-y)}
+.face.back{transform:rotateY(180deg)}
+.book.turn-flip{perspective:180cqw}
+@keyframes flipFwd{from{transform:rotateY(0)}to{transform:rotateY(-180deg)}}
+@keyframes flipBack{from{transform:rotateY(0)}to{transform:rotateY(180deg)}}
+.leaf.fwd{animation:flipFwd .7s cubic-bezier(.45,.05,.35,1) forwards}
+.leaf.bwd{animation:flipBack .7s cubic-bezier(.45,.05,.35,1) forwards}
+.pg.out-l{animation:slideOutL .28s ease-in forwards}.pg.in-r{animation:slideInR .32s ease-out}
+.pg.out-r{animation:slideOutR .28s ease-in forwards}.pg.in-l{animation:slideInL .32s ease-out}
+@keyframes slideOutL{to{opacity:0;transform:translateX(-12%)}}@keyframes slideInR{from{opacity:0;transform:translateX(12%)}}
+@keyframes slideOutR{to{opacity:0;transform:translateX(12%)}}@keyframes slideInL{from{opacity:0;transform:translateX(-12%)}}
+.pg.fade-out{animation:fadeOut .25s ease-in forwards}.pg.fade-in{animation:fadeIn .45s ease-out}
+@keyframes fadeOut{to{opacity:0}}@keyframes fadeIn{from{opacity:0;filter:blur(.15cqw)}}
+
+/* corner turns */
+.turn{position:absolute;z-index:5;top:calc(var(--y1) - 4cqw);width:3.2cqw;height:3.2cqw;border:0;border-radius:50%;
+  background:var(--turn-bg);color:var(--turn-ink);font:700 2cqw/1 Georgia,serif;cursor:pointer;opacity:.75;transition:opacity .15s,transform .15s}
+.turn:hover,.turn:focus-visible{opacity:1;transform:scale(1.12)}
+.turn.prev{left:calc(var(--x0) + 1.2cqw)}.turn.next{left:calc(var(--x1) - 4.6cqw)}
+.turn[disabled]{visibility:hidden}
+
+/* ---- page content: ink on paper, all in em ---- */
+.pg h2{font:900 2.2em/1.05 Cinzel,Georgia,serif;letter-spacing:.04em;color:var(--head);margin:0 0 .4em}
+.pg h3{font:700 .98em/1.2 Cinzel,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--head);margin:0 0 .55em;
+  padding-bottom:.3em;border-bottom:.1em solid var(--rule)}
+.pg .kick{font:700 .68em/1 Cinzel,Georgia,serif;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-2);margin-bottom:.5em}
+.pg p{margin:0 0 .5em}
+.pg .note{font-size:.88em;color:var(--ink-2);font-style:italic}
+.pg .big-ic{display:block;width:5.4em;height:auto;image-rendering:pixelated;margin:.2em auto .3em;filter:drop-shadow(.15em .2em 0 rgba(0,0,0,.35))}
+.pg.title{text-align:center;padding-top:22%!important}
+.pic.menu{aspect-ratio:4/3;margin-top:1.4em;font-size:.86em}
+/* a page torn out under its title: .rim is the pale torn edge, .gone the page beneath, s the stub's shadow on it */
+.pg.torn{--tl:var(--pad-in,8%);--tt:3.33%}  /* the text's top-left corner: pad-top is 6% of the width, the page is 1.8x as tall */
+.pg.torn .rip{position:absolute;inset:0;pointer-events:none}
+.bt tr.grp td{font:700 .74em/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--head);padding:.9em .4em .35em;border-bottom:.1em solid var(--rule)}
+.bt tr.grp:first-child td{padding-top:.5em}
+.torn-t{table-layout:fixed}.torn-t th:first-child{width:2.4em}
+.torn-t td,.bt tr.ghost td{height:1.45em;padding-top:0;padding-bottom:0}
+.bt tr.ghost td{height:1.65em}  /* the table text is smaller: 1.65em of it is a 1.45em row of the page */
+.rip i{position:absolute;inset:0}
+.rip .rim{background:#f7edd3}
+.rip .gone{background:linear-gradient(105deg,#b88f57,#cfac74 40%,#c49d63)}
+.rip b,.rip s{position:absolute;inset:0}
+.rip b{filter:blur(.5em)}
+.rip s{background:rgba(48,26,6,.6)}
+/* Thurgo's signature, on the one scrap left at the foot of the torn smithing page */
+.pg .sig{position:absolute;left:calc(var(--tl) + 1.2em);bottom:1em;font:400 2.4em/1 "Alex Brush",cursive;color:#16110b;
+  transform:rotate(-6deg);transform-origin:left bottom;white-space:nowrap;opacity:.9}
+.pg.title h2{font-size:3em;margin:.05em 0 .25em}
+.sp,.ink-ic{display:inline-block;width:2.1em;height:1.4em;background-repeat:no-repeat;background-position:center;background-size:contain;
+  image-rendering:pixelated;vertical-align:middle;flex:none}
+.sp-none{opacity:0}
+
+.bt{width:100%;border-collapse:collapse;font-size:.88em}
+.bt th{font:700 .72em/1.2 Cinzel,Georgia,serif;letter-spacing:.1em;text-transform:uppercase;color:var(--head);text-align:left;
+  padding:.2em .35em;border-bottom:.12em solid var(--rule)}
+.bt td{padding:.08em .35em;border-bottom:.05em solid var(--rule-2);vertical-align:middle}
+.bt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt .c{text-align:center}
+.bt .thing{display:flex;align-items:center;gap:.35em}
+.facts{width:84%;margin:0 auto}
+.facts td{padding:.28em .4em}.facts td:last-child{text-align:right;font-weight:700;color:var(--head)}
+
+.steps{list-style:none;padding:0;margin:0;display:grid;gap:.55em}
+.steps li{display:grid;grid-template-columns:1.6em 1fr 6.4em;align-items:center;gap:.6em;line-height:1.25}
+.steps .num{font:900 1.55em/1 Cinzel,Georgia,serif;color:var(--head);text-align:center}
+.steps b{display:block;font-size:1.02em}
+.pic{display:flex;align-items:center;justify-content:center;text-align:center;padding:.3em;border:.09em dashed var(--rule);border-radius:.2em;
+  background:repeating-linear-gradient(135deg,transparent 0 .45em,var(--hatch) .45em .9em);color:var(--ink-2);
+  font:italic .7em/1.2 Georgia,serif;aspect-ratio:4/3}
+.pic.map{aspect-ratio:16/9;font-size:.78em}
+.step-one b{display:block;font-size:1.1em}.step-one p{margin:.2em 0 .9em}
+.pic.big{aspect-ratio:2/3;font-size:.9em}
+.rock-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.45em}
+.rock-grid figure{margin:0;text-align:center;font-size:.7em;line-height:1.15}
+.rock-grid .pic{font-size:.9em}
+.rock-grid figcaption b{display:block;color:var(--head)}
+.rock-grid .ink-ic{width:2.6em;height:1.75em}
+
+.bt .sub{display:block;font-size:.84em;color:var(--ink-2);line-height:1.2}
+.runes{display:flex;flex-wrap:wrap;gap:0 .45em;font-size:.84em;color:var(--ink-2);line-height:1.2}
+.runes .rn{display:inline-flex;align-items:center;white-space:nowrap}
+.runes .ink-ic{width:1.5em;height:1em}
+/* spells: the name line, then the runes at full size underneath */
+.rune-ic{height:2.3em;width:auto;image-rendering:pixelated;vertical-align:middle}
+.bt.spells tr.sp-name td{border-bottom:0;padding-bottom:0}
+.bt.spells tr.sp-runes td{padding-top:.1em}
+.bt.spells .runes,.pg .cost .runes{font-size:1em;gap:.15em .7em;color:var(--ink)}
+.runes .rn b{font-weight:700;margin-right:.08em}
+.pg .cost .runes .ink-ic{width:3.45em;height:2.3em}
+.rune-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5em .3em;margin:.2em 0 .5em}
+.rune-grid figure{margin:0;text-align:center;line-height:1.15}
+.rune-grid figcaption{font-size:.78em;color:var(--ink-2)}
+.rune-grid figcaption b{display:block;font-size:1.15em;color:var(--ink)}
+.pg h4.sm{font:700 .72em/1 Cinzel,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:var(--head);margin:.6em 0 .3em}
+.pg .cost{margin:.2em 0 .6em}.pg .cost .runes{display:inline-flex;vertical-align:middle}
+.pg.blank .orn{position:absolute;top:45%;left:0;right:0;text-align:center;font-size:1.6em;color:var(--rule)}
+
+/* contents spread */
+.toc-l{list-style:none;padding:0;margin:0}
+.toc-l li{margin:0}
+.toc-l a{display:flex;align-items:center;gap:.45em;padding:.1em .2em;color:var(--ink);text-decoration:none;border-radius:.15em}
+.toc-l a .dots{flex:1;border-bottom:.09em dotted var(--rule);margin:0 .2em .3em}
+.toc-l a .ch{font:700 .62em/1 Cinzel,Georgia,serif;letter-spacing:.06em;color:var(--ink-2)}
+.toc-l a .nm{font:700 .98em/1.1 Cinzel,Georgia,serif;letter-spacing:.04em}
+.toc-l a:hover,.toc-l a:focus-visible{background:var(--hl);color:var(--head)}
+.toc-l a.open .nm{color:var(--head)}
+.toc-l a.open::after{content:"\2726";color:var(--head);font-size:.7em;margin-left:.2em}
+
+/* ---- tabs: the chapter's map, drawn on the book's edge (over the cover, not beside it) ---- */
+.tabs{position:absolute;z-index:6;display:flex;gap:.3cqw}
+.tabs a{display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;
+  font:700 .92cqw/1 Cinzel,Georgia,serif;letter-spacing:.05em;white-space:nowrap;transition:transform .15s,filter .15s}
+.tabs a.cur{filter:brightness(1.25)}
+.tabs a.off{display:none}
+.tabs a.toc-tab{margin-bottom:.5cqw}
+.tabs-right .tabs{flex-direction:column;left:calc(var(--x1) - .6cqw);right:.4cqw;top:calc(var(--y0) + 1cqw)}
+.tabs-right .tabs a{height:3.1cqw;justify-content:flex-end;padding-right:.8cqw;border-radius:0 .5cqw .5cqw 0}
+.tabs-right .tabs a:hover,.tabs-right .tabs a.cur{transform:translateX(.5cqw)}
+.tabs-left .tabs{flex-direction:column;right:calc(100% - var(--x0) - .6cqw);left:.4cqw;top:calc(var(--y0) + 1cqw)}
+.tabs-left .tabs a{height:3.1cqw;justify-content:flex-start;padding-left:.8cqw;border-radius:.5cqw 0 0 .5cqw}
+.tabs-left .tabs a:hover,.tabs-left .tabs a.cur{transform:translateX(-.5cqw)}
+.tabs-top .tabs{bottom:calc(100% - var(--y0) - .6cqw);left:var(--x0);right:calc(100% - var(--x1));justify-content:center;align-items:flex-end}
+.tabs-top .tabs a{height:4cqw;padding:.8cqw 1cqw .6cqw;align-items:flex-start;border-radius:.5cqw .5cqw 0 0}
+.tabs-top .tabs a:hover,.tabs-top .tabs a.cur{transform:translateY(-.6cqw)}
+.tabs-bottom .tabs{top:calc(var(--y1) - 1.2cqw);left:var(--x0);right:calc(100% - var(--x1));justify-content:center;align-items:flex-start}
+.tabs-bottom .tabs a{height:9cqw;width:5.4cqw;padding:0 .2cqw 1.6cqw;align-items:flex-end;
+  writing-mode:vertical-rl;transform-origin:top;clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 1.2cqw),0 100%)}
+.tabs-bottom .tabs a:hover,.tabs-bottom .tabs a.cur{transform:scaleY(1.08)}
+
+/* ---- phones: one page at a time on plain paper, the tabs as a strip ---- */
+.mob-turn{display:none}
+@media (max-width:767.98px){
+  .book-wrap,.book-wrap.tabs-top,.book-wrap.tabs-bottom{padding:0;container-type:normal}
+  .book{container-type:normal;display:flex;flex-direction:column;gap:.5rem}
+  .book .art,.leaf,.turn{display:none!important}
+  .page{position:relative;inset:auto;left:auto!important;top:auto;width:auto!important;height:auto;border-radius:6px;
+    background:var(--paper);box-shadow:0 0 0 2px #000,0 0 0 4px #3d475f,inset 0 0 30px rgba(0,0,0,.25)}
+  .page.hidden-1{display:none}
+  .pg{position:relative;inset:auto;padding:1.1rem 1rem 2.2rem!important;font-size:.95rem}
+  .tabs,.tabs-right .tabs,.tabs-left .tabs{position:static;order:-1;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.3rem}
+  .tabs a,.tabs-right .tabs a,.tabs-left .tabs a,.tabs-top .tabs a,.tabs-bottom .tabs a{width:auto;height:auto;min-height:0;writing-mode:horizontal-tb;
+    clip-path:none;padding:.4rem .6rem;border-radius:4px;font-size:.7rem;transform:none!important}
+  .tabs a.toc-tab{margin:0}
+  .bt th,.bt td{padding-left:.2em;padding-right:.2em}
+  .bt{font-size:.82em}
+  .pg.blank{min-height:9rem}
+  .pg.torn{min-height:26rem;--tl:1rem;--tt:1.1rem}
+  .mob-turn{display:flex;justify-content:space-between;gap:.5rem}
+}
+.mob-turn button{flex:1;font:700 .78rem/1 var(--serif);letter-spacing:.1em;color:var(--gold);background:#060a12;border:1px solid #232937;border-radius:4px;padding:.6rem}
+.mob-turn button[disabled]{opacity:.35}
+@media (prefers-reduced-motion:reduce){.leaf.fwd,.leaf.bwd,.pg.out-l,.pg.in-r,.pg.out-r,.pg.in-l,.pg.fade-out,.pg.fade-in{animation:none}}
+.bt.tight{font-size:.76em}.bt.tight td,.bt.tight th{padding-left:.2em;padding-right:.2em}.bt.tight .ink-ic{width:1.9em;height:1.3em}
