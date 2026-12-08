@@ -4,159 +4,25 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSC Continuum — RuneScape Classic reference</title>
+<title>RS Classic Continuum &mdash; RuneScape Classic, free to play</title>
+<meta name="description" content="RuneScape Classic with new quests, raids, weather and more. Free to play on Windows and Android.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="RS Classic Continuum">
+<meta property="og:description" content="RuneScape Classic with new quests, raids, weather and more. Free to play on Windows and Android.">
+<meta property="og:url" content="https://www.rsclassic-continuum.com/">
+<meta property="og:image" content="https://www.rsclassic-continuum.com/assets/shots/home-hero.png">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
-<style>
-/* RSC Continuum stone theme on Bootstrap 5.3: brick wall, riveted steel frame,
-   black well. bricks.png and plate.png are cut from the AI concept. */
-:root{
-  --gold:#edc362; --gold-hi:#ffd77a; --ember:#ff8a1e; --steel-hi:#c6cad4; --steel:#808aa0; --steel-lo:#333b4f;
-  --well:#020305; --ink:#c1c6d1; --ink-2:#7e889e; --blue:#99abc1;
-  --serif:"Cinzel","Trajan Pro",Georgia,serif;
-  /* onyx steel: frame gradient, rivets and divider */
-  --f1:#4a5770; --f2:#36405a; --f3:#404c62; --f4:#283145;
-  --r1:#99abc1; --r2:#5c6b85; --r3:#2a3344; --r4:#0c1326; --rule:#212734;
-  --bs-body-bg:#000; --bs-body-color:var(--ink); --bs-link-color-rgb:232,177,60; --bs-link-hover-color-rgb:255,215,122;
-}
-body{
-  background:#070b15 url("assets/bricks-continuum.png") repeat;
-  font-family:Verdana,Tahoma,"Segoe UI",sans-serif; font-size:.92rem; min-height:100vh;
-}
-body::before{ /* a darker wall at the edges, so the frame reads first */
-  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
-  background:radial-gradient(ellipse at 50% 30%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%);
-}
-.cinzel{font-family:var(--serif);letter-spacing:.08em}
-.gold{color:var(--gold)}
-
-/* -------- the riveted plate, hanging over the frame */
-.plate-wrap{position:relative;z-index:2;margin:18px auto -14px;max-width:440px;padding:0 16px}
-.plate-wrap img{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.8))}
-.plate-wrap a{display:block;position:relative;overflow:hidden;border-radius:4px}
-.plate-wrap a::after{ /* a slow gold glint across the plate */
-  content:"";position:absolute;inset:0;transform:translateX(-120%);
-  background:linear-gradient(105deg,transparent 35%,rgba(255,240,190,.35) 50%,transparent 65%);
-  animation:glint 7s ease-in-out 1.5s infinite;
-}
-@keyframes glint{0%{transform:translateX(-120%)}18%,100%{transform:translateX(120%)}}
-
-/* -------- the steel frame */
-.frame{
-  position:relative; padding:14px; border-radius:6px; margin-bottom:28px;
-  background:linear-gradient(160deg,var(--f1) 0%,var(--f2) 30%,var(--f3) 55%,var(--f4) 100%);
-  box-shadow:0 0 0 2px #000, inset 0 2px 0 rgba(255,255,255,.45), inset 0 -2px 0 rgba(0,0,0,.6), 0 14px 34px rgba(0,0,0,.85);
-}
-.rivet{position:absolute;z-index:3;width:26px;height:26px;border-radius:50%;
-  background:radial-gradient(circle at 35% 32%,var(--r1) 0,var(--r2) 28%,var(--r3) 62%,var(--r4) 100%);
-  box-shadow:0 0 0 2px rgba(0,0,0,.65),1px 2px 3px rgba(0,0,0,.6)}
-.rivet.tl{top:16px;left:16px}.rivet.tr{top:16px;right:16px}.rivet.bl{bottom:16px;left:16px}.rivet.br{bottom:16px;right:16px}
-.well{
-  position:relative; background:var(--well); border-radius:38px; padding:28px 34px 22px;
-  box-shadow:0 0 0 3px #0e1629, 0 0 0 5px #000, inset 0 0 40px rgba(0,0,0,.95);
-  overflow:hidden;
-}
-.well-head{text-align:center;padding:2px 0 16px}
-.well-head h1{font:900 clamp(1.4rem,3.2vw,2.3rem)/1.1 var(--serif);letter-spacing:.06em;margin:0;
-  background:linear-gradient(#fff1c2,#f0b947 46%,#9c5c12 54%,#f5c862);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(2px 2px 0 #000)}
-.well-head p{margin:.5rem 0 0;font:700 .72rem/1 var(--serif);letter-spacing:.32em;text-transform:uppercase;color:#99abc1}
-.rule{height:8px;margin:0 -34px;border-top:2px solid var(--rule);border-bottom:2px solid #070c16;
-  background:linear-gradient(#252b39,#0a101d);box-shadow:0 1px 0 #000}
-
-/* -------- side nav: one list, a column on desktop, wrapped pills on phones */
-.side{padding-top:1.4rem}
-@media (min-width:992px){ .side{border-right:6px double #2b3344;min-height:100%;padding-right:1rem} }
-.stone-nav{gap:.35rem}
-.stone-nav .nav-link{
-  font:700 .95rem/1 var(--serif); letter-spacing:.14em; text-transform:uppercase; color:#e6e8ec;
-  padding:.55rem .8rem; border-radius:3px; border:1px solid transparent; position:relative;
-  transition:color .15s, text-shadow .15s, background-color .15s, border-color .15s;
-}
-.stone-nav .nav-link::before{content:"";display:inline-block;width:7px;height:7px;margin-right:.6rem;vertical-align:.12em;
-  transform:rotate(45deg);background:#495673;transition:background .15s, box-shadow .15s}
-.stone-nav .nav-link:hover,.stone-nav .nav-link:focus-visible{color:var(--gold-hi);background:#080d18;border-color:#242a38}
-.stone-nav .nav-link:hover::before{background:var(--gold);box-shadow:0 0 6px var(--ember)}
-.stone-nav .nav-link.active{color:#ffc04a;text-shadow:0 0 8px var(--ember);background:#120c05;border-color:#4a3415}
-.stone-nav .nav-link.active::before{background:var(--ember);box-shadow:0 0 8px var(--ember)}
-.stone-nav .sep{height:4px;margin:.6rem 0;border-top:2px solid #31394c;border-bottom:1px solid #000}
-@media (max-width:991.98px){
-  .stone-nav{flex-direction:row!important;flex-wrap:wrap;justify-content:center}
-  .stone-nav .nav-link{font-size:.8rem;padding:.5rem .6rem;border-color:#202531;background:#060a12}
-  .stone-nav .sep{display:none}
-  .side{padding-top:1rem;padding-bottom:.6rem;border-bottom:6px double #2b3344;margin-bottom:.4rem}
-}
-
-/* -------- content */
-.content{padding-top:1.4rem}
-.lead-in{color:#d0d4dc;max-width:46rem}
-.lead-in b{color:var(--blue)}
-.sec-title{display:flex;align-items:center;gap:.8rem;margin:2rem 0 1rem;
-  font:700 1rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:#d3d6dd}
-.sec-title::before,.sec-title::after{content:"";flex:1;height:6px;border-top:2px solid #4c5876;border-bottom:2px solid #111;background:#1f2430}
-.sec-title small{font-size:.62rem;letter-spacing:.2em;color:var(--blue)}
-
-/* stat tiles */
-.tile{height:100%;background:linear-gradient(#0a1120,#050810);border:1px solid #232937;border-radius:6px;padding:1rem 1.1rem;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.06);transition:transform .18s,border-color .18s,box-shadow .18s}
-.tile:hover{transform:translateY(-3px);border-color:#5a4318;box-shadow:0 8px 18px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.06)}
-.tile .big{font:900 2.6rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000,0 0 14px rgba(255,138,30,.25)}
-.tile .unit{font:700 .7rem/1 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
-.tile p{margin:.55rem 0 0;color:var(--ink-2);font-size:.82rem}
-.tick-dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:.4rem;vertical-align:.5rem;
-  background:#3a2a10;box-shadow:0 0 0 1px #000}
-.tick-dot.on{background:var(--gold-hi);box-shadow:0 0 0 1px #000,0 0 10px var(--ember)}
-
-/* the rates table */
-.rates{--bs-table-bg:#060a12;--bs-table-border-color:#252b39;--bs-table-color:#e6e8ec;margin:0}
-.rates thead th{font:700 .72rem/1.2 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
-  background:linear-gradient(#0c1838,#060c20)!important;border-bottom:2px solid #2c3f78}
-.rates tbody th{color:#cdb57a;font-weight:700}
-.rates td{font-weight:700;text-align:center}
-.rates .peak{color:#ffc04a;text-shadow:0 0 8px var(--ember)}
-.table-frame{border:2px solid #3d475f;border-radius:4px;box-shadow:0 0 0 1px #000;overflow:hidden}
-.notes h3{font-size:.85rem;font-weight:700;color:var(--blue);margin:0 0 .15rem}
-.notes p{margin:0 0 .75rem;font-size:.86rem}
-
-/* accordion as stone slabs */
-.accordion{--bs-accordion-bg:#060a12;--bs-accordion-border-color:#232937;--bs-accordion-btn-color:#dfe1e7;
-  --bs-accordion-active-bg:#140f07;--bs-accordion-active-color:var(--gold-hi);--bs-accordion-btn-focus-box-shadow:0 0 0 2px rgba(232,177,60,.35)}
-.accordion-button{font:700 .85rem/1.2 var(--serif);letter-spacing:.12em;text-transform:uppercase}
-
-/* library cards */
-.lib{display:block;height:100%;text-decoration:none;color:var(--ink);background:#060a12;border:1px solid #232937;border-radius:6px;
-  padding:.9rem 1rem;transition:transform .18s,border-color .18s,background-color .18s}
-.lib:hover{transform:translateY(-3px);border-color:#6b5020;background:#110d07;color:var(--ink)}
-.lib h3{font:700 1rem/1 var(--serif);letter-spacing:.1em;color:var(--gold);margin:0 0 .4rem;display:flex;justify-content:space-between;align-items:baseline}
-.lib h3 .badge{font-family:Verdana,sans-serif;letter-spacing:0;background:#191d26;color:var(--ink-2);border:1px solid #2b3242}
-.lib p{margin:0;font-size:.82rem;color:var(--ink-2)}
-
-.foot{margin-top:2rem;padding-top:1rem;border-top:1px solid #181c26;text-align:center;font-size:.75rem;color:var(--ink-2)}
-
-/* phones: thinner frame, no oversized rounding */
-@media (max-width:575.98px){
-  .frame{padding:8px}
-  .rivet{width:16px;height:16px}.rivet.tl,.rivet.tr{top:8px}.rivet.bl,.rivet.br{bottom:8px}.rivet.tl,.rivet.bl{left:8px}.rivet.tr,.rivet.br{right:8px}
-  .well{border-radius:22px;padding:20px 14px 16px}
-  .rule{margin:0 -14px}
-  .sec-title{letter-spacing:.18em;font-size:.85rem}
-  .sec-title small{display:none}
-  .rates th,.rates td{padding:.45rem .3rem;font-size:.78rem}
-  .rates thead th{font-size:.58rem;letter-spacing:.04em}
-}
-@media (prefers-reduced-motion:reduce){
-  .plate-wrap a::after{animation:none;display:none}
-  .tile,.lib{transition:none}.tile:hover,.lib:hover{transform:none}
-}
-</style>
-<link rel="stylesheet" href="assets/overgrown.css">
-<link rel="stylesheet" href="assets/subscriber.css">
+<link href="assets/stone.css" rel="stylesheet">
+<link href="assets/overgrown.css" rel="stylesheet">
+<link href="assets/subscriber.css" rel="stylesheet">
+<link href="assets/site.css" rel="stylesheet">
 </head>
 <body>
 
 <div class="plate-wrap">
-  <a href="index.html" aria-label="RSC Continuum home"><img src="assets/plate-continuum.png" alt="RSC Continuum" width="1184" height="544"></a>
+  <a href="index.html" aria-label="RS Classic Continuum home"><img src="assets/plate-continuum.png" alt="RS Classic Continuum" width="1184" height="544"></a>
 </div>
 
 <div class="container-xl px-2 px-sm-3">
@@ -164,10 +30,21 @@ body::before{ /* a darker wall at the edges, so the frame reads first */
     <span class="rivet tl"></span><span class="rivet tr"></span><span class="rivet bl"></span><span class="rivet br"></span>
     <div class="well">
 
-      <header class="well-head">
-        <h1>RuneScape Classic, at its own speed</h1>
-        <p>RSC Continuum</p>
+      <header class="hero">
+        <img class="hero-pic" src="assets/shots/home-hero.png" alt="" width="512" height="346">
+        <div class="hero-copy">
+          <h1>Classic never ended</h1>
+          <p>RS Classic Continuum is RuneScape Classic with new quests, raids, weather and more. Free to play.</p>
+          <div class="hero-cta">
+            <a class="btn-play big" href="download.html">Play now</a>
+            <a class="btn-steel" href="accounts/signup.html">Create account</a>
+          </div>
+        </div>
       </header>
+      <div class="xp" role="group" aria-label="Experience rates">
+        <div class="x"><span class="n">8&times;</span><span class="t">XP for everyone</span></div>
+        <a class="sub" href="subscribe.html"><span class="n">11&times;</span><span class="t">XP for subscribers at weekends</span></a>
+      </div>
       <div class="rule"></div>
 
       <div class="row g-0">
@@ -187,105 +64,27 @@ body::before{ /* a darker wall at the edges, so the frame reads first */
         </aside>
 
         <main class="col-lg-9 content ps-lg-4">
-          <p class="lead-in">A private Classic world. The clock is the original one, the experience is
-            <b>turned up and published in full</b>, and the only bot allowed is the one that ships inside the client.
-            Everything you have to look up lives here.</p>
-
-          <div class="row g-3 mt-1">
-            <div class="col-sm-4"><div class="tile">
-              <div><span class="big">640</span><span class="tick-dot" id="tick" aria-hidden="true"></span></div>
-              <div class="unit">ms game tick</div>
-              <p>The original Classic clock, unaltered.</p>
-            </div></div>
-            <div class="col-sm-4"><div class="tile">
-              <div class="big">8&times;</div>
-              <div class="unit">experience rate</div>
-              <p>11&times; for skills in the Wilderness.</p>
-            </div></div>
-            <div class="col-sm-4"><div class="tile">
-              <div class="big">1 hr</div>
-              <div class="unit">bot time per day</div>
-              <p>Built into the client. Nothing else allowed.</p>
-            </div></div>
+          <h2 class="sec-title" id="play">Play anywhere</h2>
+          <section class="split"><figure class="pic-frame crop"><img src="assets/shots/home-pad.png" alt="The game played with a controller" width="512" height="346" loading="lazy"></figure><div><h3 class="t">Xbox controller</h3><p>Plug a controller into your PC and play from the couch. The stick walks, the game picks out what you are after, and one button does the rest.</p><p><a class="more" href="controller.html">Learn more about the <span class="last">controls</span></a></p><h3 class="t mt-4">Android</h3><p>The same world and the same character, on your phone. Mine on the bus. The app is an early version.</p><p><a class="more" href="download.html">Get the <span class="last">app</span></a></p></div></section>
+          <h2 class="sec-title" id="world">The world</h2>
+          <div class="cards three">
+          <article class="card-pic"><figure class="pic-frame crop"><img src="assets/shots/feat-raids.png" alt="A town under attack" width="512" height="346" loading="lazy"></figure><div class="body"><h3>Towns under attack</h3><p>Now and then an army marches on a town. Help hold the walls.</p></div></article>
+          <article class="card-pic"><figure class="pic-frame crop"><img src="assets/shots/feat-atmosphere.png" alt="A town at night" width="512" height="346" loading="lazy"></figure><div class="body"><h3>Night falls</h3><p>Lamps come on, storms roll in, and the dark is properly dark.</p></div></article>
+          <article class="card-pic"><figure class="pic-frame crop"><img src="assets/shots/feat-volcano.png" alt="The bar inside the volcano" width="512" height="346" loading="lazy"></figure><div class="body"><h3>A volcano up north</h3><p>There is a bar inside it. Getting there is the hard part.</p></div></article>
           </div>
-
-          <section class="sub-band" aria-labelledby="sb-title">
-            <div class="sb-head">
-              <h2 id="sb-title">Subscribers</h2>
-              <div class="price">$12<small>a month</small></div>
-            </div>
-            <ul>
-              <li class="has-ic"><span class="ic-num" aria-hidden="true">15&times;</span><span><b>Up to 15&times;</b> XP at weekends</span></li>
-              <li class="has-ic"><img class="ic" src="assets/skills/carpentry.png" alt="" width="48" height="32"><span><b>Your own estate</b> and Carpentry</span></li>
-              <li class="has-ic"><img class="ic" src="assets/items/10.png" alt="" width="48" height="32"><span><b>A bigger bank</b>, yours to keep</span></li>
-              <li class="has-ic"><img class="ic" src="assets/items/1503.png" alt="" width="48" height="32"><span><b>Found and lead</b> a clan</span></li>
-              <li class="has-ic"><img class="ic" src="assets/items/391.png" alt="" width="48" height="32"><span><b>Priority login</b> when the world is full</span></li>
-              <li class="has-ic"><img class="ic" src="assets/items/557.png" alt="" width="48" height="32"><span><b>An orange name</b> in chat</span></li>
-            </ul>
-            <div class="sb-foot">
-              <a class="btn-sub" href="subscribe.html">See what subscribers get</a>
-              <p>Every subscription pays for the server and the team. Free players keep every story quest, portal and raid, and all the gear.</p>
-            </div>
-          </section>
-
-          <h2 class="sec-title">Experience <small>every day</small></h2>
-          <div class="row g-4 align-items-start">
-            <div class="col-md-7">
-              <div class="table-frame table-responsive">
-                <table class="table table-bordered rates">
-                  <thead><tr><th scope="col"></th><th scope="col">Overworld</th><th scope="col">Wilderness</th></tr></thead>
-                  <tbody>
-                    <tr><th scope="row">Skills</th><td>8&times;</td><td class="peak">11&times;</td></tr>
-                    <tr><th scope="row">Combat</th><td>8&times;</td><td>8&times;</td></tr>
-                  </tbody>
-                </table>
-              </div>
-            </div>
-            <div class="col-md-5 notes">
-              <h3>Combat</h3><p>Attack, Defense, Strength, Hits, Ranged, Prayer and Magic.</p>
-              <h3>Subscribers</h3><p>Subscribers earn bonus XP at weekends. <a href="subscribe.html">See what subscribers get</a>.</p>
-              <h3>Fatigue</h3><p>Off. Nothing rations the rate.</p>
-            </div>
+          <p class="text-center mb-0"><a class="more" href="features/index.html">See the <span class="last">features</span></a></p>
+          <h2 class="sec-title" id="more">Quests and estates</h2>
+          <div class="cards two">
+          <article class="card-pic"><figure class="pic-frame crop"><div class="pic-clip"><img src="assets/shots/quest-beyond.png" alt="A portal in the Wilderness" width="512" height="346" loading="lazy" style="object-position:68% 66%;transform:scale(1.6);transform-origin:68% 66%"></div></figure><div class="body"><h3>New quests</h3><p>Our own quests sit beside the Classic ones. Subscribers get a guide that points to the next step.</p><a class="more" href="quests.html">See the <span class="last">quests</span></a></div></article>
+          <article class="card-pic sub"><figure class="pic-frame crop"><img src="assets/shots/estate-manor.png" alt="A player&#x27;s manor" width="512" height="346" loading="lazy"></figure><div class="body"><h3>A house of your own</h3><p>Subscribers can buy a plot, build a house plank by plank and grow herbs in the garden.</p><a class="more" href="estates.html">See the <span class="last">estates</span></a></div></article>
           </div>
-
-          <h2 class="sec-title">The rules <small>speed &amp; botting</small></h2>
-          <div class="accordion" id="rules">
-            <div class="accordion-item">
-              <h3 class="accordion-header"><button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#r1" aria-expanded="true" aria-controls="r1">Game speed &mdash; the original clock</button></h3>
-              <div id="r1" class="accordion-collapse collapse show" data-bs-parent="#rules"><div class="accordion-body">
-                <p>A 640 ms tick: the original RuneScape Classic clock, unaltered. Movement, combat and every timed event are counted in these ticks.</p>
-                <div class="row row-cols-2 row-cols-md-4 g-2 small">
-                  <div><span class="text-secondary d-block">Fatigue</span><b>Off</b></div>
-                  <div><span class="text-secondary d-block">One-click skilling</span><b>On</b></div>
-                  <div><span class="text-secondary d-block">Equipment tab</span><b>On</b></div>
-                  <div><span class="text-secondary d-block">Death drops</span><b>Full</b></div>
-                </div>
-              </div></div>
-            </div>
-            <div class="accordion-item">
-              <h3 class="accordion-header"><button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#r2" aria-expanded="false" aria-controls="r2">Botting &mdash; this client only</button></h3>
-              <div id="r2" class="accordion-collapse collapse" data-bs-parent="#rules"><div class="accordion-body">
-                <p><b class="gold">Where it lives.</b> A Bot tab in the settings panel, beside Social and General. It ships inside the client.</p>
-                <p><b class="gold">The budget.</b> One hour of bot time per real day, reset at midnight, server local time. Held server-side and never client-trusted.</p>
-                <p><b class="gold">Modes.</b> Exactly one runs at a time. Only the toggle and the timer switch it off. First mode: Guild Miner, which mines coal in the level-60 mining guild and tips the ore and gems into the cart.</p>
-                <p class="mb-0"><b class="gold">Not welcome.</b> Third-party bots and injected clients. There is no ban for the bot that ships with the game, because it is part of the game.</p>
-              </div></div>
-            </div>
+          <h2 class="sec-title" id="bot">A bot comes with the game</h2>
+          <section class="split"><figure class="pic-frame crop"><div class="slot-ph" role="img" aria-label="The bot screen"><span><b>Picture to come</b>The new bot screen</span></div></figure><div><h3 class="t">One hour a day, built in</h3><p>The game has its own bot. Give it a job and it works for up to an hour a day while you put the kettle on.</p><p>It mines coal, cages lobsters, smelts bars and picks pockets. When the hour is up it stops where it stands and hands the character back to you.</p><p>It is the only bot allowed. Third-party bots and modified clients are not welcome.</p></div></section>
+          <div class="cards two">
+          <article class="card-pic"><figure class="pic-frame crop"><div class="slot-ph" role="img" aria-label="Choosing a job for the bot"><span><b>Picture to come</b>Choosing a job on the new bot screen</span></div></figure><div class="body"><h3>Pick a job</h3><p>One job at a time, each in its own place: the mining guild, the lobster pier, the furnace.</p></div></article>
+          <article class="card-pic"><figure class="pic-frame crop"><div class="slot-ph" role="img" aria-label="The bot at work"><span><b>Picture to come</b>The bot at work, with the time left</span></div></figure><div class="body"><h3>Watch it work</h3><p>The screen shows what it is doing and how much of today&rsquo;s hour is left.</p></div></article>
           </div>
-
-          <h2 class="sec-title">The library <small>916 entries</small></h2>
-          <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3">
-            <div class="col"><a class="lib" href="features/index.html"><h3>Features <span class="badge">12</span></h3><p>Everything this world adds to Classic, grouped by where you meet it.</p></a></div>
-            <div class="col"><a class="lib" href="skills.html"><h3>Skills <span class="badge">18</span></h3><p>Every skill and every level requirement on it.</p></a></div>
-            <div class="col"><a class="lib" href="bestiary.html"><h3>Bestiary <span class="badge">117</span></h3><p>Every creature that drops loot, with its real table and the real odds.</p></a></div>
-            <div class="col"><a class="lib" href="quests.html"><h3>Quests <span class="badge">51</span></h3><p>Every quest, what it needs, and a tick list of the ones you have done.</p></a></div>
-            <div class="col"><a class="lib" href="estates.html"><h3>Estates</h3><p>Carpentry, your own plot, the garden and the house.</p></a></div>
-            <!-- no page yet: <div class="col"><a class="lib" href="#"><h3>Weapons</h3><p>Everything you can wield, by the Attack level that gates it.</p></a></div> -->
-            <!-- no page yet: <div class="col"><a class="lib" href="#"><h3>Armour</h3><p>Everything you can wear, by the Defense level that gates it.</p></a></div> -->
-            <!-- no page yet: <div class="col"><a class="lib" href="#"><h3>Enchanting <span class="badge">16</span></h3><p>Jewellery, what it enchants into, and what the enchantment does.</p></a></div> -->
-            <div class="col"><a class="lib" href="subscribe.html"><h3>Subscribe</h3><p>$12 a month. What subscribers get, and what stays free.</p></a></div>
-            <div class="col"><a class="lib" href="download.html"><h3>Play</h3><p>What you need and how to get a character into the world.</p></a></div>
-          </div>
+          <div class="cta-end"><a class="btn-play big" href="download.html">Play now</a><p>Free to play. Windows and Android.</p></div><p class="fan">A fan project. Not affiliated with Jagex.</p>
         </main>
       </div>
 
@@ -293,16 +92,18 @@ body::before{ /* a darker wall at the edges, so the frame reads first */
   </div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-// The tick lamp blinks once per 640 ms game tick. Skipped for reduced motion.
+/* A frame from the game is 512 px wide. Enlarged, it is drawn pixel-crisp; shrunk, it is smoothed, or the words in it break up. */
 (function () {
-  var dot = document.getElementById('tick');
-  if (!dot || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-  setInterval(function () {
-    dot.classList.add('on');
-    setTimeout(function () { dot.classList.remove('on'); }, 160);
-  }, 640);
+  function fit() {
+    var d = window.devicePixelRatio || 1;
+    document.querySelectorAll('.pic-frame img, .hero-pic').forEach(function (i) {
+      var own = +i.getAttribute('width') || 512;
+      i.style.imageRendering = i.getBoundingClientRect().width * d >= own ? 'pixelated' : 'auto';
+    });
+  }
+  fit();
+  window.addEventListener('resize', fit);
 })();
 </script>
 </body>

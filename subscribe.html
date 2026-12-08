@@ -4,14 +4,15 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Subscribe &mdash; RSC Continuum</title>
-<meta name="description" content="What an RSC Continuum subscription gives you, for $12 a month, and what free players keep.">
+<title>Subscribe &mdash; RS Classic Continuum</title>
+<meta name="description" content="What a RS Classic Continuum subscription gives you, for $12 a month, and what free players keep.">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&display=swap" rel="stylesheet">
 <link href="assets/stone.css" rel="stylesheet">
 <link href="assets/overgrown.css" rel="stylesheet">
 <link href="assets/subscriber.css" rel="stylesheet">
+<link href="assets/site.css" rel="stylesheet">
 <style>
 /* Free vs Subscriber: a dash for "not included", gold for the subscriber column */
 .cmp th,.cmp td{vertical-align:middle}
@@ -26,7 +27,7 @@
 <body>
 
 <div class="plate-wrap">
-  <a href="index.html" aria-label="RSC Continuum home"><img src="assets/plate-continuum.png" alt="RSC Continuum" width="1184" height="544"></a>
+  <a href="index.html" aria-label="RS Classic Continuum home"><img src="assets/plate-continuum.png" alt="RS Classic Continuum" width="1184" height="544"></a>
 </div>
 
 <div class="container-xl px-2 px-sm-3">
@@ -36,7 +37,7 @@
 
       <header class="well-head">
         <h1>Subscribe</h1>
-        <p>$12 a month &middot; a service, not a shortcut</p>
+        <p>$12 a month &middot; keeps the world online</p>
       </header>
       <div class="rule"></div>
 
@@ -57,25 +58,23 @@
         </aside>
 
         <main class="col-lg-9 content ps-lg-4">
-          <div class="crumbs"><a href="index.html">Home</a> / <span>Subscribe</span></div>
-          <h2 class="page-title">Subscribe</h2>
 
           <div class="sub-hero">
-            <p class="free-line">A service, not a shortcut. Free players get <b>every story quest</b>, <b>every portal and raid</b>, and <b>all the gear</b>.</p>
+            <p class="free-line">Free players get <b>every story quest</b>, <b>every portal and raid</b>, and <b>all the gear</b>.</p>
             <div class="buy">
               <div class="price">$12<small>a month</small></div>
-              <button id="subscribe-now" class="btn-sub" type="button" disabled>Opening soon</button>
-              <p class="note">Monthly only.</p>
+              <a id="subscribe-now" class="btn-sub" href="accounts/subscribe.html">Subscribe now</a>
+              <p class="note">Monthly only. <a href="accounts/terms.html">Terms</a> &middot; <a href="accounts/privacy.html">Privacy</a></p>
             </div>
           </div>
 
           <h2 class="sec-title" id="perks">What you get <small>subscribers</small></h2>
           <div class="row row-cols-2 row-cols-md-3 g-3">
-            <div class="col"><div class="perk"><div class="big">15&times;</div><div class="unit">weekend XP</div><p>Skills in the Wilderness. 11&times; everywhere else.</p></div></div>
+            <div class="col"><div class="perk"><div class="big">11&times;</div><div class="unit">weekend XP</div><p>Up from 8&times;. Skills trained in the Wilderness get 15&times;.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/skills/carpentry.png" alt="" width="48" height="32"><div class="unit">Estate &amp; Carpentry</div><p>Your own plot, house and garden, and the Carpentry skill.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/items/10.png" alt="" width="48" height="32"><div class="unit">a bigger bank</div><p>Kept with everything in it if you stop.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/items/1503.png" alt="" width="48" height="32"><div class="unit">found and lead a clan</div><p>Free players can join any clan.</p></div></div>
-            <div class="col"><div class="perk"><img class="ic" src="assets/items/49.png" alt="" width="48" height="32"><div class="unit">Quest Guide</div><p>Step-by-step help on all 51 quests.</p></div></div>
+            <div class="col"><div class="perk"><img class="ic" src="assets/items/49.png" alt="" width="48" height="32"><div class="unit">Quest Guide</div><p>Step-by-step help on every quest.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/items/1528.png" alt="" width="48" height="32"><div class="unit">daily &amp; weekly quests</div><p>With rewards.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/items/1657.png" alt="" width="48" height="32"><div class="unit">decoration catalogue</div><p>More decorations for your estate.</p></div></div>
             <div class="col"><div class="perk"><img class="ic" src="assets/items/391.png" alt="" width="48" height="32"><div class="unit">priority login</div><p>Skip the queue when the world is full.</p></div></div>
@@ -83,16 +82,16 @@
           </div>
 
           <h2 class="sec-title" id="week">Bonus XP <small>the week</small></h2>
-          <div class="week" role="list" aria-label="Skill XP rate by day">
-            <div class="day" role="listitem"><div class="d">Mon</div><div class="r">8&times;</div><div class="w">Wild 11&times;</div></div>
-            <div class="day" role="listitem"><div class="d">Tue</div><div class="r">8&times;</div><div class="w">Wild 11&times;</div></div>
-            <div class="day" role="listitem"><div class="d">Wed</div><div class="r">8&times;</div><div class="w">Wild 11&times;</div></div>
-            <div class="day" role="listitem"><div class="d">Thu</div><div class="r">8&times;</div><div class="w">Wild 11&times;</div></div>
-            <div class="day" role="listitem"><div class="d">Fri</div><div class="r">8&times;</div><div class="w">Wild 11&times;</div></div>
-            <div class="day on" role="listitem"><div class="d">Sat</div><div class="r">11&times;</div><div class="w">Wild 15&times;</div></div>
-            <div class="day on" role="listitem"><div class="d">Sun</div><div class="r">11&times;</div><div class="w">Wild 15&times;</div></div>
+          <div class="week" role="list" aria-label="XP rate by day">
+            <div class="day" role="listitem"><div class="d">Mon</div><div class="r">8&times;</div></div>
+            <div class="day" role="listitem"><div class="d">Tue</div><div class="r">8&times;</div></div>
+            <div class="day" role="listitem"><div class="d">Wed</div><div class="r">8&times;</div></div>
+            <div class="day" role="listitem"><div class="d">Thu</div><div class="r">8&times;</div></div>
+            <div class="day" role="listitem"><div class="d">Fri</div><div class="r">8&times;</div></div>
+            <div class="day on" role="listitem"><div class="d">Sat</div><div class="r">11&times;</div></div>
+            <div class="day on" role="listitem"><div class="d">Sun</div><div class="r">11&times;</div></div>
           </div>
-          <p class="week-key">Skill XP. Weekends are for subscribers, by server time. Combat is 8&times; on weekdays and 11&times; at weekends.</p>
+          <p class="week-key">Weekends are for subscribers, by server time. Skills trained in the Wilderness earn more: 11&times; for everyone, 15&times; for subscribers at weekends.</p>
 
           <h2 class="sec-title" id="why">Keeps the world online <small>what it pays for</small></h2>
           <div class="pays">
@@ -108,7 +107,7 @@
             <table class="table table-bordered data cmp">
               <thead><tr><th scope="col"></th><th scope="col">Free</th><th scope="col">Subscriber</th></tr></thead>
               <tbody>
-                <tr><th scope="row">XP rate</th><td>8&times;, 11&times; for skills in the Wilderness</td><td class="sub">Weekend bonus XP, up to 15&times;</td></tr>
+                <tr><th scope="row">XP rate</th><td>8&times;. Skills in the Wilderness 11&times;</td><td class="sub">11&times; at weekends. Skills in the Wilderness 15&times;</td></tr>
                 <tr><th scope="row">Story quests</th><td>All</td><td>All</td></tr>
                 <tr><th scope="row">Portals, raids, events</th><td>Yes</td><td>Yes</td></tr>
                 <tr><th scope="row">All gear, all areas</th><td>Yes</td><td>Yes</td></tr>
@@ -138,6 +137,7 @@
               </tbody>
             </table>
           </div>
+          <p class="fan mt-4">A fan project. Not affiliated with Jagex.</p>
         </main>
       </div>
 

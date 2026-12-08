@@ -11,9 +11,14 @@
 <link rel="stylesheet" href="theme.css">
 <script src="config.js"></script>
 <script src="accounts.js"></script>
+<script>
+// Already signed in: straight to the account (owner 2026-12-08). A stale token comes back here from
+// account.html, which forgets it first, so this never loops.
+if (Accounts.token()) { window.location.replace('account.html'); }
+</script>
 </head>
 <body class="pg-auth pg-signin">
-<div class="plate"><a href="index.html" aria-label="RS Classic Continuum accounts"></a></div>
+<div class="plate"><a href="../index.html" aria-label="RS Classic Continuum home"></a></div>
 <div class="shell"><div class="frame"><div class="well">
 <main>
 <h1>Sign in</h1>
@@ -26,9 +31,10 @@
 </form>
 <p id="result" role="status"></p>
 </div>
-<p class="auth-links"><a href="signup.html">Create account</a> | <a href="forgot.html">Forgot password?</a></p>
+<p class="auth-links"><a class="create" href="signup.html">Create account</a> | <a href="forgot.html">Forgot password?</a></p>
 <pre id="errors" hidden></pre>
 </main>
+<p class="foot-link"><a href="privacy.html">Privacy</a></p>
 </div></div></div>
 <script>
 Accounts.onSubmit('signin', function () {

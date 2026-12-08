@@ -13,9 +13,9 @@
 <script src="accounts.js"></script>
 </head>
 <body class="pg-account">
-<div class="plate"><a href="index.html" aria-label="RS Classic Continuum accounts"></a></div>
+<div class="plate"><a href="../index.html" aria-label="RS Classic Continuum home"></a></div>
 <div class="shell"><div class="frame"><div class="well">
-<p id="top"><a class="home" href="index.html">Accounts</a> | <a href="signup.html">Create account</a> | <a href="signin.html">Sign in</a> | <a href="account.html" aria-current="page">My account</a> | <a href="forgot.html">Forgot password</a> | <a href="inbox.html">Inbox</a> | <a href="tickets.html">Support</a></p>
+<p id="top"><a href="account.html" aria-current="page">My account</a> | <a href="inbox.html">Inbox</a> | <a href="tickets.html">Support</a></p>
 <main>
 <h1>My account</h1>
 <p id="status" role="status">Loading...</p>
@@ -104,16 +104,14 @@
   </section>
 </div>
 
-<p id="signedout" hidden><a href="signin.html">Sign in</a> or <a href="signup.html">create an account</a>.</p>
 <pre id="errors" hidden></pre>
 </main>
 </div></div></div>
 <script>
+// Signed out, or the session has ended: straight to sign-in (owner 2026-12-08). The words
+// say why, for whoever reads the code; the page itself is gone at once.
 function showSignedOut(words) {
-  Accounts.forget();
-  Accounts.say('status', words);
-  document.getElementById('signedin').hidden = true;
-  document.getElementById('signedout').hidden = false;
+  Accounts.toSignIn();
 }
 
 function load() {
@@ -173,7 +171,6 @@ function load() {
       Accounts.say('email-heading', 'Change email');
     }
     document.getElementById('signedin').hidden = false;
-    document.getElementById('signedout').hidden = true;
     return loadPay().then(loadInbox).then(loadSupport);
   });
 }

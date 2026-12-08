@@ -203,7 +203,7 @@ td.no{color:#56607a;text-align:center}
 @media (max-width:359.98px){ :is(#top,#site) a{font-size:.54rem;letter-spacing:0;padding:.35rem .25rem} :is(#top,#site) a::before{width:5px;height:5px;margin-right:.3rem} }
 
 /* ---- pages/10-landing-legal.css */
-/* Page group: the accounts landing page (index.html, body.pg-home) and the legal reading pages
+/* Page group: the accounts doorway (index.html, body.pg-home; only its no-script fallback is ever seen) and the legal reading pages
    (terms.html and privacy.html, body.pg-legal). Appended to theme.src.css by accounts-theme.py. */
 
 /* ================= landing: a welcoming portal ================= */
@@ -214,43 +214,6 @@ td.no{color:#56607a;text-align:center}
 .pg-home .foot-link{margin:.9rem 0 0;text-align:center;font-size:.72rem;line-height:1.4}
 .pg-home .foot-link a{color:#8c97ab}
 .pg-home .foot-link a:hover,.pg-home .foot-link a:focus-visible{color:var(--gold-hi)}
-
-/* the three actions as stone link cards, like the main site's .lib cards; the whole card is the link */
-.pg-home .doors{list-style:none;padding:0;margin:0 0 1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
-.pg-home .door{position:relative;margin:0;background:#060a12;border:1px solid #232937;border-radius:6px;
-  display:flex;flex-direction:column;justify-content:center;
-  padding:.95rem 2.4rem .95rem 1rem;color:var(--ink-2);font-size:.82rem;line-height:1.5;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
-  transition:transform .18s,border-color .18s,background-color .18s}
-.pg-home .door a{display:block;margin:0 0 .3rem;text-decoration:none;color:var(--gold);
-  font:700 1rem/1.2 var(--serif);letter-spacing:.1em}
-.pg-home .door a::after{content:"";position:absolute;inset:0;border-radius:6px}
-.pg-home .door a:focus-visible{outline:none}
-.pg-home .door:has(a:focus-visible){outline:2px solid var(--gold);outline-offset:2px}
-/* a small carved chevron on the right of each card */
-.pg-home .door::after{content:"";position:absolute;right:1.05rem;top:50%;width:.55rem;height:.55rem;margin-top:-.3rem;
-  border-top:2px solid #495673;border-right:2px solid #495673;transform:rotate(45deg);transition:border-color .18s}
-.pg-home .door:hover{transform:translateY(-3px);border-color:#6b5020;background:#110d07}
-.pg-home .door:hover a{color:var(--gold-hi)}
-.pg-home .door:hover::after{border-color:var(--gold)}
-
-/* Create account: the main door, full width, gilded */
-.pg-home .door.primary{grid-column:1 / -1;padding:1.3rem 3rem 1.3rem 1.3rem;text-align:left;
-  background:linear-gradient(160deg,#17110a,#070504 70%);border-color:#6b5020;
-  box-shadow:0 0 0 1px #000,inset 0 1px 0 rgba(255,215,122,.12),0 0 22px rgba(237,195,98,.08)}
-.pg-home .door.primary a{margin:0;font:900 clamp(1.15rem,2.6vw,1.45rem)/1.15 var(--serif);letter-spacing:.08em;
-  background:linear-gradient(#fff1c2,#f0b947 46%,#b06e18 54%,#f5c862);-webkit-background-clip:text;background-clip:text;
-  color:transparent;filter:drop-shadow(1px 1px 0 #000)}
-.pg-home .door.primary::before{content:"";display:block;width:2.6rem;height:4px;margin:0 0 .7rem;
-  border-top:1px solid #8a6a24;border-bottom:1px solid #000;background:#3a2a0c}
-.pg-home .door.primary::after{right:1.4rem;width:.75rem;height:.75rem;margin-top:-.4rem;border-color:#8a6a24;border-width:3px 3px 0 0}
-.pg-home .door.primary:hover{border-color:#a8781e;background:linear-gradient(160deg,#21180c,#0a0705 70%)}
-.pg-home .door.primary:hover a{color:transparent}
-.pg-home .door.primary:hover::after{border-color:var(--gold-hi)}
-
-/* Forgot password: the quiet door */
-.pg-home .door.quiet a{color:var(--blue);font-size:.9rem}
-.pg-home .door.quiet:hover a{color:#c9d6e6}
 
 /* ================= legal: comfortable long-form reading ================= */
 .pg-legal main{max-width:44rem;padding-bottom:.4rem;font-size:.9rem;line-height:1.72}
@@ -290,16 +253,10 @@ td.no{color:#56607a;text-align:center}
 /* ================= phones ================= */
 @media (max-width:575.98px){
   .pg-home .lead{font-size:.92rem;margin-bottom:1.2rem}
-  .pg-home .doors{grid-template-columns:1fr;gap:.6rem}
-  .pg-home .door.primary{padding:1.1rem 2.6rem 1.1rem 1rem}
   .pg-legal main{font-size:.88rem;line-height:1.68}
   .pg-legal h2{font-size:.92rem;letter-spacing:.08em;margin-top:2rem}
   .pg-legal main ul{padding-left:1.1rem}
   .pg-legal main a{overflow-wrap:anywhere}
-}
-@media (prefers-reduced-motion:reduce){
-  .pg-home .door,.pg-home .door::after{transition:none}
-  .pg-home .door:hover{transform:none}
 }
 
 /* ---- pages/20-auth.css */
@@ -376,6 +333,22 @@ td.no{color:#56607a;text-align:center}
   transform:rotate(45deg);background:#495673}
 .pg-auth .auth-links a:hover,.pg-auth .auth-links a:focus-visible{color:var(--gold-hi)}
 .pg-auth .auth-note{max-width:26rem;margin:0 auto 1rem;text-align:center;color:var(--ink-2);font-size:.8rem}
+.pg-auth .auth-note a{overflow-wrap:anywhere}
+/* a row a page hides (reset, after success) stays hidden over the flex display */
+.pg-auth .auth-links[hidden]{display:none}
+
+/* sign-in is the way in for new players now (owner 2026-12-08): Create account is a gilded outline button */
+.pg-signin .auth-links{align-items:center}
+.pg-signin .auth-links a.create{padding:.75rem 1.3rem;font-size:.8rem;letter-spacing:.14em;color:var(--gold-hi);
+  border:1px solid #8a6a24;border-radius:3px;background:linear-gradient(160deg,#21180c,#0a0705 70%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 0 #000}
+.pg-signin .auth-links a.create:hover,.pg-signin .auth-links a.create:focus-visible{color:#fff0c0;border-color:var(--gold);
+  background:linear-gradient(160deg,#2c200e,#0d0906 70%)}
+
+/* the small Privacy link at the foot of sign-in (it was on the old accounts home) */
+.pg-auth .foot-link{margin:.9rem 0 0;text-align:center;font-size:.72rem;line-height:1.4}
+.pg-auth .foot-link a{color:#8c97ab}
+.pg-auth .foot-link a:hover,.pg-auth .foot-link a:focus-visible{color:var(--gold-hi)}
 
 /* ---------- phones */
 @media (max-width:575.98px){
@@ -385,6 +358,9 @@ td.no{color:#56607a;text-align:center}
   .pg-auth .auth-links{gap:.4rem 1rem}
   .pg-auth .auth-links a{font-size:.64rem;letter-spacing:.05em}
   .pg-auth .auth-links a + a::before{left:-.62rem}
+  .pg-signin .auth-links{flex-direction:column}
+  .pg-signin .auth-links a + a::before{display:none}
+  .pg-signin .auth-links a.create{font-size:.72rem;letter-spacing:.1em}
 }
 
 /* ---- pages/30-account.css */
@@ -492,7 +468,6 @@ td.no{color:#56607a;text-align:center}
 .pg-account #signout-all:hover{color:#ffb39a;border-color:#8a3c26}
 
 /* ---------- the signed-out line */
-.pg-account #signedout{text-align:center}
 
 /* ---------- phones: one column */
 @media (max-width:767.98px){

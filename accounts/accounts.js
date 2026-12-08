@@ -81,6 +81,13 @@ var Accounts = {
     return dev ? 'http://127.0.0.1:43680/' : '../';
   },
 
+  // The logo plate goes to the core site's home, on every page (2026-12-08). The static href
+  // (../index.html) is right on the live site without script; this makes dev right too.
+  plate: function () {
+    var a = document.querySelector('.plate a');
+    if (a) { a.href = Accounts.site() + 'index.html'; }
+  },
+
   // The core site's links, above the account links, on every page with a menu (owner 2026-11-08).
   siteRow: function (top) {
     if (document.getElementById('site')) { return; }
@@ -97,7 +104,9 @@ var Accounts = {
     top.parentNode.insertBefore(nav, top);
   },
 
-  // Signed in, the menu drops the pages for getting in and says so (owner 2026-11-08).
+  // The menu is the same three links signed in or out: My account, Inbox, Support (owner 2026-12-08).
+  // The ways in (sign in, create account, forgot password) live on the sign-in page instead.
+  // Signed in, My account says so (owner 2026-11-08).
   menu: function () {
     var top = document.getElementById('top');
     if (!top) { return; }
@@ -106,7 +115,6 @@ var Accounts = {
     var shown = [];
     Array.prototype.forEach.call(top.querySelectorAll('a'), function (a) {
       var href = a.getAttribute('href');
-      if (href === 'index.html' || href === 'signup.html' || href === 'signin.html' || href === 'forgot.html') { a.hidden = signedIn; }
       if (href === 'account.html') { a.textContent = signedIn ? 'My account (Signed In)' : 'My account'; }
       a.classList.remove('span2', 'span3');
       if (!a.hidden) { shown.push(a); }
@@ -114,6 +122,14 @@ var Accounts = {
     // A short last row is closed up by its last link spanning the spare columns.
     var spare = shown.length % 3;
     if (spare && shown.length) { shown[shown.length - 1].classList.add(spare === 2 ? 'span2' : 'span3'); }
+  },
+
+  // A page that needs a signed-in character, opened signed out (or whose session has ended), goes
+  // straight to sign-in (owner 2026-12-08). replace() keeps the signed-out page out of Back. Sign-in
+  // then lands on account.html; nothing about where the visitor was heading goes in the address.
+  toSignIn: function () {
+    Accounts.forget();
+    window.location.replace('signin.html');
   },
 
   // A token from a mail link: read once, then taken out of the address bar so
@@ -157,3 +173,4 @@ var Accounts = {
 };
 
 document.addEventListener('DOMContentLoaded', Accounts.menu);
+document.addEventListener('DOMContentLoaded', Accounts.plate);

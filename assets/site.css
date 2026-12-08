@@ -1,0 +1,145 @@
+/* The 2026-12-08 overhaul: the home hero, the play buttons, the XP tiles, picture rows and picture slots.
+   Loaded after stone.css, overgrown.css and subscriber.css on the pages tools/build_site.py writes. */
+
+/* -------- buttons */
+.btn-play,.btn-steel{display:inline-block;font:700 .82rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;
+  text-decoration:none;text-align:center;border:1px solid #000;border-radius:3px;padding:.95rem 1.5rem}
+.btn-play{color:#1a1204;background:linear-gradient(#ffe39a,#edc362 55%,#a9822c);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 2px 0 #000,0 0 22px rgba(237,195,98,.25)}
+.btn-play:hover,.btn-play:focus-visible{color:#000;background:linear-gradient(#fff0c0,#ffd77a 55%,#c39a3a)}
+.btn-play.big{font-size:1rem;padding:1.15rem 2.2rem}
+.btn-steel{color:#e6e8ec;background:linear-gradient(#232c40,#0d1322);border-color:#3d475f;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 2px 0 #000}
+.btn-steel:hover,.btn-steel:focus-visible{color:var(--gold-hi);border-color:#6b5020;background:linear-gradient(#2b354c,#111828)}
+.more{font:700 .74rem/1 var(--serif);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;color:var(--gold)}
+.more .last{white-space:nowrap}
+.more .last::after{content:"";display:inline-block;width:7px;height:7px;margin-left:.55rem;vertical-align:.08em;
+  border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg)}
+.more:hover,.more:focus-visible{color:var(--gold-hi)}
+
+/* -------- the home hero: one picture from the game on the left, the name of the place and the way in on the right.
+   The picture fades to black under the words, so nothing is written over the people in it. */
+.hero{position:relative;margin:-28px -34px 0;overflow:hidden;background:#020305}
+/* height:auto matters: the img carries width and height attributes, and without it the attribute wins over aspect-ratio */
+.hero-pic{display:block;width:72%;height:auto;aspect-ratio:19/10;object-fit:cover;object-position:50% 47%}
+.hero-pic.ph{aspect-ratio:19/10}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,rgba(2,3,5,0) 42%,rgba(2,3,5,.85) 58%,#020305 72%),linear-gradient(rgba(2,3,5,0) 72%,rgba(2,3,5,.75) 100%)}
+.hero-copy{position:absolute;z-index:2;top:0;right:0;bottom:0;width:43%;padding:0 34px 0 0;
+  display:flex;flex-direction:column;justify-content:center;text-align:left}
+.hero-copy h1{font:900 clamp(1.5rem,3.3vw,2.7rem)/1.08 var(--serif);letter-spacing:.05em;margin:0;text-wrap:balance;
+  background:linear-gradient(#fff1c2,#f0b947 46%,#9c5c12 54%,#f5c862);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(2px 3px 0 #000)}
+.hero-copy p{margin:.8rem 0 1.3rem;color:#e6e8ec;font-size:1rem;line-height:1.5;text-shadow:0 1px 0 #000,0 0 12px #000}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.7rem}
+
+/* -------- the two XP rates */
+.xp{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin:1.3rem 0 .2rem}
+.xp a,.xp div.x{display:flex;align-items:center;gap:1rem;text-decoration:none;border-radius:6px;padding:.9rem 1.2rem;
+  background:linear-gradient(#0a1120,#050810);border:1px solid #232937;box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.xp .n{flex:none;font:900 2.7rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000,0 0 14px rgba(255,138,30,.25)}
+.xp .t{font:700 .74rem/1.25 var(--serif);letter-spacing:.2em;text-transform:uppercase;color:#e6e8ec}
+.xp .s{display:block;margin-top:.3rem;font:400 .8rem/1.3 Verdana,Tahoma,sans-serif;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.xp .sub{background:linear-gradient(160deg,#1a0e05,#070403);border-color:#6b3a10;box-shadow:inset 0 1px 0 rgba(255,179,92,.18),0 0 22px rgba(255,138,30,.12)}
+.xp .sub .n{color:var(--sub-hi)}
+.xp .sub .t{color:var(--sub-hi)}
+.xp a.sub:hover,.xp a.sub:focus-visible{border-color:#a05a18}
+
+/* -------- pictures from the game */
+.pic-frame{margin:0;background:#030408;border:2px solid #30394c;border-radius:4px;box-shadow:0 0 0 1px #000,0 8px 18px rgba(0,0,0,.6);overflow:hidden}
+/* image-rendering is set per picture by the page's script: crisp when enlarged, smooth when shrunk */
+.pic-frame img{display:block;width:100%;height:auto}
+/* the frame is 512 x 346: the crop keeps the top (the game's own icons) and drops the chat tabs along the bottom */
+.pic-frame.crop img{aspect-ratio:512/300;object-fit:cover;object-position:50% 0}
+.pic-frame figcaption{padding:.5rem .7rem;font:700 .7rem/1.3 var(--serif);letter-spacing:.14em;text-transform:uppercase;color:#d3d6dd;
+  border-top:1px solid #1a1f29;background:#060a12}
+.pic-frame.tall img{aspect-ratio:9/16;object-fit:cover}
+
+/* a slot with no picture yet: hatched, and it says which picture goes here */
+.slot-ph{display:flex;align-items:center;justify-content:center;aspect-ratio:512/300;padding:1rem;text-align:center;
+  background:repeating-linear-gradient(135deg,#070b14 0 12px,#0b1120 12px 24px);color:#6f7a92;
+  font:700 .66rem/1.5 var(--serif);letter-spacing:.2em;text-transform:uppercase}
+.slot-ph b{display:block;color:#99abc1;font-size:.74rem;margin-bottom:.25rem}
+.pic-frame.tall .slot-ph{aspect-ratio:9/16}
+
+/* -------- a picture beside a few words; every other row is flipped */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:1.6rem;align-items:center;margin:0 0 1.9rem}
+.split.flip{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.split.flip > .pic-frame{order:2}
+.split .t,.card-pic h3{font:900 1.2rem/1.15 var(--serif);letter-spacing:.07em;color:var(--gold);text-shadow:2px 2px 0 #000;margin:0 0 .55rem}
+.split p,.card-pic p{margin:0 0 .8rem;color:#d0d4dc;font-size:.95rem;line-height:1.55}
+.split p:last-child,.card-pic p:last-child{margin-bottom:0}
+.split.nopic{grid-template-columns:1fr}
+.kick{display:block;font:700 .64rem/1 var(--serif);letter-spacing:.3em;text-transform:uppercase;color:var(--blue);margin:0 0 .5rem}
+.kick.sub{color:var(--sub-hi)}
+
+/* two or three pictures side by side, each with its own few words */
+.cards{display:grid;gap:1.1rem;margin:0 0 1.2rem}
+.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.card-pic{display:flex;flex-direction:column;background:#060a12;border:1px solid #232937;border-radius:6px;overflow:hidden}
+.card-pic .pic-frame{border:0;border-bottom:1px solid #232937;border-radius:0;box-shadow:none}
+.card-pic .body{padding:.95rem 1.05rem 1.05rem;display:flex;flex-direction:column;flex:1}
+.card-pic .body .more{margin-top:auto;padding-top:.3rem}
+.card-pic.sub{border-color:#6b3a10;background:linear-gradient(160deg,#150c05,#070403)}
+.card-pic.sub h3{color:var(--sub-hi)}
+
+/* phone beside pad: the phone picture is tall, so its card is a row */
+.play-anywhere{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:1.1rem;margin:0 0 1.2rem}
+.play-anywhere .pic-frame.tall img,.play-anywhere .pic-frame.tall .slot-ph{aspect-ratio:auto;height:100%;min-height:260px}
+.play-anywhere .card-pic.phone .pic-frame{flex:1}
+
+/* -------- numbered steps and plain facts */
+.steps-list{list-style:none;counter-reset:s;margin:0 0 1.4rem;padding:0;display:grid;gap:.55rem}
+.steps-list li{counter-increment:s;display:grid;grid-template-columns:2.4rem 1fr;gap:.9rem;align-items:center;
+  background:#060a12;border:1px solid #232937;border-radius:6px;padding:.75rem .95rem;color:#d0d4dc;font-size:.92rem}
+.steps-list li::before{content:counter(s);font:900 1.5rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000;text-align:center}
+.steps-list b{color:#e6e2d6}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin:0 0 1.6rem}
+.facts > div{background:linear-gradient(#0a1120,#050810);border:1px solid #232937;border-radius:6px;padding:.85rem 1rem}
+.facts .n{font:900 1.5rem/1 var(--serif);color:var(--gold);text-shadow:2px 2px 0 #000}
+.facts .t{margin-top:.35rem;font:700 .66rem/1.3 var(--serif);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.facts .subf{border-color:#6b3a10;background:linear-gradient(160deg,#1a0e05,#070403)}
+.facts .subf .n{color:var(--sub-hi)}
+.lead-big{color:#e0e3ea;font-size:1.05rem;line-height:1.6;max-width:44rem;margin:0 0 1.4rem}
+.cta-end{text-align:center;margin:2.2rem 0 .8rem}
+.cta-end p{margin:.8rem 0 0;color:var(--ink-2);font-size:.85rem}
+.keys th[scope=row]{white-space:nowrap;width:1%;color:var(--gold)}
+
+@media (max-width:991.98px){
+  .split,.split.flip{grid-template-columns:1fr;gap:.9rem;margin-bottom:1.7rem}
+  .split.flip > .pic-frame{order:0}
+}
+@media (max-width:859.98px){
+  .hero-copy{position:static;width:auto;display:block;padding:1rem 14px 0;text-align:center}
+  .hero-copy h1{font-size:clamp(1.7rem,7.4vw,2.4rem)}
+  .hero-copy p{margin:.6rem auto 1.1rem;max-width:30rem}
+  .hero-cta{justify-content:center}
+  .hero::after{display:none}
+  .hero-pic,.hero-pic.ph{width:100%;aspect-ratio:512/290;object-position:50% 66%}
+}
+@media (max-width:767.98px){
+  .cards.three{grid-template-columns:1fr}
+  .play-anywhere{grid-template-columns:1fr}
+  .play-anywhere .pic-frame.tall img,.play-anywhere .pic-frame.tall .slot-ph{aspect-ratio:16/10;height:auto;min-height:0}
+  .facts{grid-template-columns:1fr}
+}
+@media (max-width:575.98px){
+  .hero{margin:-20px -14px 0}
+  .hero-copy p{font-size:.9rem}
+  .btn-play.big{font-size:.86rem;padding:1rem 1.4rem}
+  .xp{grid-template-columns:1fr;gap:.6rem}
+  .xp .n{font-size:2.2rem;min-width:4.2rem}
+  .cards.two{grid-template-columns:1fr}
+  .split .t,.card-pic h3{font-size:1.05rem}
+  .steps-list li{grid-template-columns:1.8rem 1fr;gap:.7rem;font-size:.86rem}
+}
+.pic-clip{overflow:hidden}
+.fan{text-align:center;margin:0 0 .4rem;color:#8f98ad;font-size:.78rem}
+.lead-big .kick{margin-bottom:.6rem}
+.xp .t{font-size:.8rem}
+/* links a thumb can hit */
+@media (max-width:767.98px){
+  .more{display:inline-block;padding:.6rem .5rem .6rem 0}
+  .sub-hero .note a,.lead-in a{display:inline-block;padding:.45rem .1rem}
+}
